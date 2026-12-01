@@ -254,14 +254,58 @@
     .result-intro h3 { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 500; }
     .result-intro p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
     .restart { padding: 9px 13px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: #d8d1c8; cursor: pointer; font-size: 11px; }
-    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .result-card { overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: #242323; }
-    .poster { position: relative; height: 195px; background-position: center; background-size: cover; }
-    .match-badge { position: absolute; top: 12px; left: 12px; padding: 6px 8px; border-radius: 2px; background: rgba(18,18,18,.8); color: var(--gold); font-size: 10px; }
-    .result-copy { padding: 15px; }
-    .result-meta { margin-bottom: 7px; color: var(--gold); font-size: 9px; letter-spacing: .12em; }
-    .result-copy h4 { margin: 0 0 7px; font-family: var(--serif); font-size: 17px; font-weight: 500; }
-    .result-copy p { margin: 0; color: #aaa39a; font-size: 11px; line-height: 1.7; }
+    .result-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .result-card {
+      position: relative;
+      display: flex;
+      min-height: 238px;
+      overflow: hidden;
+      border: 1px dashed rgba(212,180,131,.48);
+      border-radius: 4px;
+      background: #242323;
+    }
+    .result-card::before, .result-card::after {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #171616;
+      content: "";
+      transform: translateY(-50%);
+    }
+    .result-card::before { left: -12px; }
+    .result-card::after { right: -12px; }
+    .ticket-poster {
+      position: relative;
+      flex: 0 0 205px;
+      min-height: 238px;
+      border-right: 1px dashed rgba(212,180,131,.48);
+      background-position: center;
+      background-size: cover;
+    }
+    .ticket-rank { position: absolute; top: 14px; left: 22px; padding: 6px 9px; border-radius: 2px; background: rgba(18,18,18,.82); color: var(--gold); font-size: 10px; letter-spacing: .1em; }
+    .result-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 20px 25px; }
+    .ticket-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .result-meta { margin: 0; color: var(--gold); font-size: 9px; letter-spacing: .12em; }
+    .result-copy h4 { margin: 10px 0 7px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .result-specs { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 16px; color: #b8b1a9; font-size: 11px; }
+    .result-specs span + span::before { margin-right: 16px; color: rgba(212,180,131,.6); content: "·"; }
+    .ticket-summary { margin: 0 0 15px; color: #aaa39a; font-size: 11px; line-height: 1.7; }
+    .match-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; color: #d8d1c8; font-size: 11px; }
+    .match-head strong { color: var(--gold); font-size: 13px; }
+    .match-track { height: 5px; overflow: hidden; border-radius: 9px; background: #48433e; }
+    .match-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ad8958, var(--gold)); }
+    .ticket-reason { margin: 14px 0 13px; color: #c3bdb5; font-size: 11px; line-height: 1.7; }
+    .ticket-reason strong, .platform-label { display: block; margin-bottom: 4px; color: #938a80; font-size: 9px; letter-spacing: .08em; }
+    .platform-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .platform-tag { padding: 5px 8px; border: 1px solid rgba(245,239,230,.13); border-radius: 2px; color: #ddd5cb; font-size: 10px; }
+    .ticket-actions { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; }
+    .save-button, .reroll-button { min-height: 34px; padding: 0 12px; border: 1px solid rgba(212,180,131,.5); border-radius: 3px; background: transparent; color: var(--gold); cursor: pointer; font-size: 10px; transition: background .2s ease, color .2s ease; }
+    .save-button:hover, .reroll-button:hover, .save-button[aria-pressed="true"] { background: var(--gold); color: var(--black); }
+    .result-note { margin: 14px 0 0; color: #918a83; font-size: 10px; line-height: 1.6; }
+    .result-status { min-height: 16px; margin: 8px 0 0; color: var(--gold); font-size: 11px; }
 
     .quote-band { padding: 77px 24px; text-align: center; background: radial-gradient(ellipse at center, rgba(116,29,53,.22), transparent 68%); }
     .quote-mark { color: var(--gold); font-family: var(--serif); font-size: 32px; }
@@ -288,9 +332,8 @@
       .mood-card { min-height: 160px; }
       .custom-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .form-row { grid-template-columns: 1fr; gap: 25px; }
-      .result-grid { grid-template-columns: repeat(2, 1fr); }
-      .result-card:last-child { display: none; }
-      .poster { height: 160px; }
+      .ticket-poster { flex-basis: 175px; }
+      .result-copy { padding: 18px 20px; }
     }
     @media (max-width: 440px) {
       .brand { font-size: 16px; }
@@ -308,9 +351,13 @@
       .category-card { min-height: 230px; }
       .mood-card strong { font-size: 15px; }
       .quiz-card { padding: 23px 18px; }
-      .result-grid { grid-template-columns: 1fr; }
-      .result-card:last-child { display: block; }
-      .poster { height: 185px; }
+      .result-card { flex-direction: column; }
+      .ticket-poster { flex: 0 0 210px; min-height: 210px; border-right: 0; border-bottom: 1px dashed rgba(212,180,131,.48); }
+      .ticket-rank { left: 20px; }
+      .result-card::before, .result-card::after { top: 210px; }
+      .result-copy { padding: 16px 20px 19px; }
+      .result-copy h4 { font-size: 20px; }
+      .ticket-actions { flex-wrap: wrap; }
       footer { flex-direction: column; padding: 22px 6%; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -502,9 +549,14 @@
               <h3 id="result-title" tabindex="-1">당신을 위한 이야기</h3>
               <p id="result-description"></p>
             </div>
-            <button class="restart" id="restart-button" type="button">취향 다시 고르기 ↗</button>
+            <div class="ticket-actions">
+              <button class="reroll-button" id="reroll-button" type="button">다시 추천받기 ↻</button>
+              <button class="restart" id="restart-button" type="button">취향 다시 고르기</button>
+            </div>
           </div>
           <div class="result-grid" id="result-grid"></div>
+          <p class="result-note">시청 플랫폼 정보는 대한민국 기준 참고용이며, 제공 여부는 변경될 수 있어요.</p>
+          <p class="result-status" id="result-status" role="status" aria-live="polite"></p>
         </div>
       </section>
     </div>
@@ -524,20 +576,30 @@
 
   <script>
     const catalog = [
-      { title: "리틀 포레스트", type: "MOVIE", genre: "drama", mood: "comfort", runtime: "short", country: "KR", emotion: "comfort", ending: "happy", year: "2018", description: "잠시 멈춰 선 마음에 건네는, 계절처럼 다정한 한 끼.", image: "photo-1470252649378-9c29740c9fa8" },
-      { title: "나의 아저씨", type: "SERIES", genre: "drama", mood: "comfort", runtime: "series", country: "KR", emotion: "comfort", ending: "bittersweet", year: "2018", description: "서로의 무게를 알아본 두 사람이 건네는 깊고 조용한 위로.", image: "photo-1519608487953-e999c86e7455" },
-      { title: "인사이드 아웃", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", country: "US", emotion: "joy", ending: "happy", year: "2015", description: "마음속 감정들과 함께 자라나는 모든 이들을 위한 이야기.", image: "photo-1534447677768-be436bb09401" },
-      { title: "나이브스 아웃", type: "MOVIE", genre: "mystery", mood: "thrill", runtime: "short", country: "US", emotion: "tension", ending: "happy", year: "2019", description: "한 저택에 모인 용의자들, 반전 위에 쌓이는 유쾌한 추리극.", image: "photo-1518709268805-4e9042af9f23" },
-      { title: "시그널", type: "SERIES", genre: "mystery", mood: "thrill", runtime: "series", country: "KR", emotion: "tension", ending: "open", year: "2016", description: "시간을 넘어 연결된 무전기, 끝까지 눈을 뗄 수 없는 사건들.", image: "photo-1519608487953-e999c86e7455" },
-      { title: "너의 이름은.", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", country: "JP", emotion: "inspiration", ending: "bittersweet", year: "2016", description: "서로 다른 시간을 사는 두 사람이 기적처럼 이어지는 순간.", image: "photo-1500530855697-b586d89ba3ee" },
-      { title: "비포 선라이즈", type: "MOVIE", genre: "romance", mood: "romance", runtime: "short", country: "US", emotion: "inspiration", ending: "open", year: "1995", description: "낯선 도시에서 시작된, 밤새 이어지는 가장 솔직한 대화.", image: "photo-1470770841072-f978cf4d019e" },
-      { title: "사랑의 이해", type: "SERIES", genre: "romance", mood: "romance", runtime: "series", country: "KR", emotion: "tension", ending: "bittersweet", year: "2022", description: "사랑 앞에 선 네 사람의 마음을 섬세하게 비추는 멜로.", image: "photo-1518837695005-2083093ee35b" },
-      { title: "하울의 움직이는 성", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", country: "JP", emotion: "comfort", ending: "happy", year: "2004", description: "마법과 용기가 반짝이는 세계에서 발견하는 사랑의 의미.", image: "photo-1470252649378-9c29740c9fa8" },
-      { title: "건축학개론", type: "MOVIE", genre: "romance", mood: "comfort", runtime: "short", country: "KR", emotion: "inspiration", ending: "bittersweet", year: "2012", description: "첫사랑의 기억과 함께 천천히 쌓아 올리는 담백한 여운.", image: "photo-1470770841072-f978cf4d019e" },
-      { title: "기묘한 이야기", type: "SERIES", genre: "mystery", mood: "wonder", runtime: "series", country: "US", emotion: "tension", ending: "open", year: "2016", description: "작은 마을의 비밀을 쫓는 친구들, 미지의 세계로 향하는 모험.", image: "photo-1519608487953-e999c86e7455" },
-      { title: "코코", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", country: "US", emotion: "joy", ending: "happy", year: "2017", description: "기억과 음악, 가족의 사랑이 오랫동안 마음에 남는 여정.", image: "photo-1500530855697-b586d89ba3ee" }
+      { title: "리틀 포레스트", type: "MOVIE", genre: "drama", mood: "comfort", runtime: "short", runtimeLabel: "103분", country: "KR", emotion: "comfort", ending: "happy", year: "2018", platforms: ["Netflix"], description: "잠시 멈춰 선 마음에 건네는, 계절처럼 다정한 한 끼.", image: "photo-1470252649378-9c29740c9fa8" },
+      { title: "나의 아저씨", type: "SERIES", genre: "drama", mood: "comfort", runtime: "series", runtimeLabel: "회당 약 79분", country: "KR", emotion: "comfort", ending: "bittersweet", year: "2018", platforms: ["Netflix", "TVING"], description: "서로의 무게를 알아본 두 사람이 건네는 깊고 조용한 위로.", image: "photo-1519608487953-e999c86e7455" },
+      { title: "인사이드 아웃", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", runtimeLabel: "95분", country: "US", emotion: "joy", ending: "happy", year: "2015", platforms: ["Disney+"], description: "마음속 감정들과 함께 자라나는 모든 이들을 위한 이야기.", image: "photo-1534447677768-be436bb09401" },
+      { title: "나이브스 아웃", type: "MOVIE", genre: "mystery", mood: "thrill", runtime: "short", runtimeLabel: "131분", country: "US", emotion: "tension", ending: "happy", year: "2019", platforms: ["Netflix", "Watcha", "TVING"], description: "독특한 저택을 무대로 펼쳐지는 유쾌하고 세련된 추리극.", image: "photo-1518709268805-4e9042af9f23" },
+      { title: "시그널", type: "SERIES", genre: "mystery", mood: "thrill", runtime: "series", runtimeLabel: "회당 약 72분", country: "KR", emotion: "tension", ending: "open", year: "2016", platforms: ["Netflix", "Wavve", "TVING"], description: "시간을 넘어 연결된 무전기로 장기 미제 사건을 다시 들여다보는 수사극.", image: "photo-1519608487953-e999c86e7455" },
+      { title: "너의 이름은.", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", runtimeLabel: "106분", country: "JP", emotion: "inspiration", ending: "bittersweet", year: "2016", platforms: ["Wavve", "Watcha"], description: "서로 다른 일상을 살아가는 두 청춘이 특별한 인연을 찾아가는 이야기.", image: "photo-1500530855697-b586d89ba3ee" },
+      { title: "비포 선라이즈", type: "MOVIE", genre: "romance", mood: "romance", runtime: "short", runtimeLabel: "105분", country: "US", emotion: "inspiration", ending: "open", year: "1995", platforms: ["Wavve"], description: "낯선 도시에서 만난 두 사람이 밤새 나누는 솔직한 대화.", image: "photo-1470770841072-f978cf4d019e" },
+      { title: "사랑의 이해", type: "SERIES", genre: "romance", mood: "romance", runtime: "series", runtimeLabel: "회당 약 75분", country: "KR", emotion: "tension", ending: "bittersweet", year: "2022", platforms: ["Netflix", "TVING"], description: "사랑 앞에 선 네 사람의 마음을 섬세하게 비추는 멜로.", image: "photo-1518837695005-2083093ee35b" },
+      { title: "하울의 움직이는 성", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", runtimeLabel: "119분", country: "JP", emotion: "comfort", ending: "happy", year: "2004", platforms: ["Netflix", "Wavve"], description: "마법이 살아 있는 세계를 여행하며 용기와 다정함을 만나는 이야기.", image: "photo-1470252649378-9c29740c9fa8" },
+      { title: "건축학개론", type: "MOVIE", genre: "romance", mood: "comfort", runtime: "short", runtimeLabel: "118분", country: "KR", emotion: "inspiration", ending: "bittersweet", year: "2012", platforms: ["Netflix", "Wavve", "Watcha", "TVING"], description: "한 집을 함께 지으며 오래된 기억과 마음을 돌아보는 멜로.", image: "photo-1470770841072-f978cf4d019e" },
+      { title: "기묘한 이야기", type: "SERIES", genre: "mystery", mood: "wonder", runtime: "series", runtimeLabel: "회당 약 60분", country: "US", emotion: "tension", ending: "open", year: "2016", platforms: ["Netflix"], description: "작은 마을의 친구들이 낯선 현상과 마주하며 펼치는 모험.", image: "photo-1519608487953-e999c86e7455" },
+      { title: "코코", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", runtimeLabel: "105분", country: "US", emotion: "joy", ending: "happy", year: "2017", platforms: ["Disney+"], description: "음악과 가족의 소중함을 되새기는 따뜻한 판타지 여정.", image: "photo-1500530855697-b586d89ba3ee" }
     ];
 
+    const savedWorksKey = "filmate-saved-works";
+    function readSavedWorks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(savedWorksKey) || "[]");
+        return new Set(Array.isArray(saved) ? saved : []);
+      } catch {
+        return new Set();
+      }
+    }
+    const savedWorks = readSavedWorks();
     const quizForm = document.getElementById("quiz-form");
     const quizError = document.getElementById("quiz-error");
     const surveySteps = [...quizForm.querySelectorAll(".survey-step")];
@@ -586,7 +648,7 @@
       return true;
     }
 
-    function showResults() {
+    function showResults({ reshuffle = false } = {}) {
       const formData = new FormData(quizForm);
       const contentType = formData.get("contentType");
       const genres = formData.getAll("genre");
@@ -596,6 +658,7 @@
       const ending = formData.get("ending");
       const country = formData.get("country");
       const candidates = catalog.filter(item => contentType === "ANY" || item.type === contentType);
+      const maxScore = 4 + 3 + (runtime === "any" || !runtime ? 1 : 2) + 2 + 1 + (country === "other" ? 0 : 2);
       const ranked = candidates.map(item => {
         let score = 0;
         if (item.mood === mood) score += 4;
@@ -605,43 +668,84 @@
         if (item.ending === ending || ending === "any") score += 1;
         if (item.country === country || country === "any" || country === "other" && !["KR", "US", "JP"].includes(item.country)) score += 2;
         if (runtime === "any" || !runtime) score += 1;
-        return { ...item, score };
-      }).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, "ko")).slice(0, 3);
+        return { ...item, score, matchPercent: Math.round(score / maxScore * 100), rankScore: score + (reshuffle ? Math.random() * 4 : 0) };
+      }).sort((a, b) => b.rankScore - a.rankScore || a.title.localeCompare(b.title, "ko")).slice(0, 3);
 
       const moodNames = { comfort: "따뜻한 위로", thrill: "짜릿한 몰입", romance: "설레는 두근거림", wonder: "새로운 세계" };
       const emotionNames = { comfort: "위로와 따뜻함", joy: "기분 좋은 웃음", tension: "긴장과 몰입", inspiration: "감동과 여운" };
       const endingNames = { happy: "행복한 결말", open: "열린 결말", bittersweet: "씁쓸해도 여운 있게", any: "결말 무관" };
       const countryNames = { any: "국가 무관", KR: "한국", US: "미국", JP: "일본", other: "그 외 국가" };
+      const genreNames = { drama: "드라마", mystery: "미스터리", romance: "로맨스", fantasy: "판타지" };
+      const runtimeNames = { short: "짧은 러닝타임", series: "시리즈", animation: "애니메이션" };
       document.getElementById("result-title").textContent = `${moodNames[mood]}를 위한 이야기`;
       const preferences = [
         `원하는 감정: ${emotionNames[emotion]}`,
-        `결말: ${endingNames[ending]}`,
+        `결말 선호: ${endingNames[ending]}`,
         `제작 국가: ${countryNames[country]}`
       ];
-      const request = formData.get("request").trim();
+      const request = (formData.get("request") || "").trim();
       if (request) preferences.push(`추가 요청: ${request}`);
       document.getElementById("result-description").textContent = `선택한 취향을 바탕으로 골랐어요. ${preferences.join(" · ")}`;
       document.getElementById("result-grid").innerHTML = ranked.map((item, index) => `
         <article class="result-card">
-          <div class="poster" role="img" aria-label="${item.title} 분위기 이미지" style="background-image:linear-gradient(0deg,rgba(0,0,0,.28),transparent),url('https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=800&q=80')">
-            <span class="match-badge">취향 일치 ${Math.min(99, 86 + item.score)}%</span>
+          <div class="ticket-poster" role="img" aria-label="${item.title} 작품 이미지" style="background-image:linear-gradient(0deg,rgba(0,0,0,.32),transparent 55%),url('https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=800&q=80')">
+            <span class="ticket-rank">FILMATE PICK 0${index + 1}</span>
           </div>
           <div class="result-copy">
-            <div class="result-meta">${item.type} &nbsp;·&nbsp; ${item.year} &nbsp;·&nbsp; 추천 ${index + 1}</div>
+            <div class="ticket-topline">
+              <div class="result-meta">${item.type} &nbsp;·&nbsp; RECOMMENDED ${index + 1}</div>
+              <button class="save-button" type="button" data-save-title="${item.title}" aria-pressed="${savedWorks.has(item.title)}">${savedWorks.has(item.title) ? "✓ 저장됨" : "♡ 작품 저장"}</button>
+            </div>
             <h4>${item.title}</h4>
-            <p>${item.description}</p>
+            <p class="result-specs"><span>${item.year}년</span><span>${genreNames[item.genre]}</span><span>${item.runtimeLabel}</span></p>
+            <p class="ticket-summary">${item.description}</p>
+            <div class="match-head"><span>취향 일치도</span><strong>${item.matchPercent}%</strong></div>
+            <div class="match-track" role="progressbar" aria-label="${item.title} 취향 일치도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${item.matchPercent}"><div class="match-fill" style="width:${item.matchPercent}%"></div></div>
+            <p class="ticket-reason"><strong>추천 이유</strong>${recommendationReason(item, { mood, genres, runtime, emotion, country }, { moodNames, genreNames, runtimeNames, emotionNames, countryNames })}</p>
+            <div class="platform-label">시청 가능 플랫폼</div>
+            <div class="platform-list">${item.platforms.map(platform => `<span class="platform-tag">${platform}</span>`).join("")}</div>
           </div>
         </article>`).join("");
+      document.getElementById("result-status").textContent = reshuffle ? "새로운 조합으로 작품을 다시 골랐어요." : "";
       document.getElementById("quiz").hidden = true;
       document.getElementById("results").classList.add("visible");
     }
+
+    function recommendationReason(item, preferences, labels) {
+      const matches = [];
+      if (item.mood === preferences.mood) matches.push(`${labels.moodNames[preferences.mood]} 분위기`);
+      if (preferences.genres.includes(item.genre)) matches.push(`${labels.genreNames[item.genre]} 장르`);
+      if (preferences.runtime !== "any" && item.runtime === preferences.runtime) matches.push(`${labels.runtimeNames[preferences.runtime]} 선호`);
+      if (item.emotion === preferences.emotion) matches.push(`${labels.emotionNames[preferences.emotion]} 감정`);
+      if (item.country === preferences.country) matches.push(`${labels.countryNames[preferences.country]} 작품`);
+      return matches.length ? `${matches.join(" · ")}에 잘 맞아요.` : "선택한 취향 조합을 바탕으로 골랐어요.";
+    }
+
+    document.getElementById("result-grid").addEventListener("click", event => {
+      const button = event.target.closest("[data-save-title]");
+      if (!button) return;
+      const title = button.dataset.saveTitle;
+      if (savedWorks.has(title)) {
+        savedWorks.delete(title);
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = "♡ 작품 저장";
+        document.getElementById("result-status").textContent = `${title} 저장을 취소했어요.`;
+      } else {
+        savedWorks.add(title);
+        button.setAttribute("aria-pressed", "true");
+        button.textContent = "✓ 저장됨";
+        document.getElementById("result-status").textContent = `${title}을(를) MY LIST에 저장했어요.`;
+      }
+      try { localStorage.setItem(savedWorksKey, JSON.stringify([...savedWorks])); } catch {}
+    });
+
+    document.getElementById("reroll-button").addEventListener("click", () => showResults({ reshuffle: true }));
 
     surveyNext.addEventListener("click", () => {
       if (!validateSurveyStep()) return;
       currentSurveyStep += 1;
       updateSurveyStep();
     });
-
     surveyPrevious.addEventListener("click", () => {
       if (currentSurveyStep === 0) return;
       currentSurveyStep -= 1;
