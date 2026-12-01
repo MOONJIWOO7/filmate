@@ -291,17 +291,30 @@
     .result-card::after { right: -12px; }
     .ticket-poster {
       position: relative;
-      flex: 0 0 220px;
-      min-height: 220px;
-      border-bottom: 1px dashed rgba(212,180,131,.48);
-      background-position: center;
-      background-size: cover;
+      flex: none;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      border: 1px solid rgba(212,180,131,.28);
+      border-bottom-style: dashed;
+      background: #242323;
     }
+    .ticket-poster-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.22,.61,.36,1); }
+    .result-card:hover .ticket-poster-image, .result-card:focus-within .ticket-poster-image { transform: scale(1.045); }
+    .result-card:hover .ticket-poster, .result-card:focus-within .ticket-poster { border-color: var(--gold); }
+    .ticket-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: end; padding: 22px; background: linear-gradient(0deg, rgba(12,12,12,.94), rgba(12,12,12,.05) 82%); opacity: 0; transition: opacity .28s ease; }
+    .result-card:hover .ticket-overlay, .result-card:focus-within .ticket-overlay { opacity: 1; }
+    .ticket-overlay p { margin: 0 0 12px; color: #f1ece5; font-size: 12px; line-height: 1.7; }
+    .detail-link { width: fit-content; padding: 8px 11px; border: 1px solid var(--gold); border-radius: 2px; color: var(--gold); font-size: 10px; text-decoration: none; }
+    .detail-link:hover { background: var(--gold); color: var(--black); }
+    .poster-heart { position: absolute; z-index: 3; top: 12px; right: 12px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(212,180,131,.7); border-radius: 50%; background: rgba(18,18,18,.82); color: var(--gold); cursor: pointer; font-size: 19px; line-height: 1; transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+    .poster-heart:hover { transform: scale(1.08); }
+    .poster-heart[aria-pressed="true"] { background: var(--gold); color: var(--black); }
     .ticket-rank { position: absolute; top: 14px; left: 20px; padding: 6px 9px; border-radius: 2px; background: rgba(18,18,18,.82); color: var(--gold); font-size: 10px; letter-spacing: .1em; }
     .result-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 18px 20px; }
     .ticket-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .result-meta { margin: 0; color: var(--gold); font-size: 9px; letter-spacing: .12em; }
     .result-copy h4 { margin: 10px 0 7px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .result-title-en { margin: -3px 0 10px; color: #aaa39a; font-size: 11px; letter-spacing: .03em; }
     .result-specs { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 16px; color: #b8b1a9; font-size: 11px; }
     .result-specs span + span::before { margin-right: 16px; color: rgba(212,180,131,.6); content: "·"; }
     .ticket-summary { margin: 0 0 15px; color: #aaa39a; font-size: 11px; line-height: 1.7; }
@@ -326,9 +339,13 @@
     .collection-count { margin: 0 0 3px; color: var(--muted); font-size: 11px; }
     .collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 22px 18px; }
     .collection-card { min-width: 0; }
-    .collection-poster { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border: 1px solid rgba(245,239,230,.13); border-radius: 3px; background: #242323; box-shadow: 0 12px 28px rgba(0,0,0,.2); }
-    .collection-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .collection-poster::after { position: absolute; inset: 35% 0 0; background: linear-gradient(0deg, rgba(12,12,12,.78), transparent); content: ""; pointer-events: none; }
+    .collection-poster { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border: 1px solid rgba(245,239,230,.13); border-radius: 3px; background: #242323; box-shadow: 0 12px 28px rgba(0,0,0,.2); transition: border-color .25s ease, box-shadow .25s ease; }
+    .collection-poster img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.22,.61,.36,1); }
+    .collection-card:hover .collection-poster, .collection-card:focus-within .collection-poster { border-color: var(--gold); box-shadow: 0 14px 32px rgba(0,0,0,.34); }
+    .collection-card:hover .collection-poster img, .collection-card:focus-within .collection-poster img { transform: scale(1.045); }
+    .collection-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: end; padding: 14px; background: linear-gradient(0deg, rgba(12,12,12,.94), rgba(12,12,12,.05) 82%); opacity: 0; transition: opacity .28s ease; }
+    .collection-card:hover .collection-overlay, .collection-card:focus-within .collection-overlay { opacity: 1; }
+    .collection-overlay p { margin: 0 0 9px; color: #f1ece5; font-size: 10px; line-height: 1.6; }
     .collection-heart { position: absolute; z-index: 1; top: 10px; right: 10px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(212,180,131,.55); border-radius: 50%; background: rgba(18,18,18,.78); color: var(--gold); cursor: pointer; font-size: 17px; line-height: 1; transition: transform .2s ease, background-color .2s ease, border-color .2s ease; }
     .collection-heart:hover { transform: scale(1.04); border-color: var(--gold); background: rgba(18,18,18,.96); }
     .collection-card h3 { margin: 12px 0 4px; font-family: var(--serif); font-size: 15px; font-weight: 500; }
@@ -341,6 +358,9 @@
     .quote-band p { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .08em; }
     footer { display: flex; justify-content: space-between; gap: 18px; padding: 25px 7.2%; border-top: 1px solid var(--line); color: #89827a; font-size: 10px; }
     footer .brand { color: var(--ivory); font-size: 13px; }
+    .tmdb-credit { display: flex; max-width: 360px; align-items: center; gap: 10px; line-height: 1.6; }
+    .tmdb-credit img { width: 58px; height: auto; }
+    .collection-title-en { margin: -1px 0 5px !important; color: #aaa39a !important; font-size: 10px !important; }
 
     @media (min-width: 761px) and (max-width: 1024px) {
       .topbar { padding: 0 5%; }
@@ -395,7 +415,6 @@
       .mood-card strong { font-size: 15px; }
       .quiz-card { padding: 23px 18px; }
       .result-card { flex-direction: column; }
-      .ticket-poster { flex-basis: 200px; min-height: 200px; }
       .result-card::before, .result-card::after { top: 200px; }
       .result-copy { padding: 16px 18px 19px; }
       .result-copy h4 { font-size: 20px; }
@@ -627,23 +646,23 @@
   <footer>
     <a class="brand" href="#"><span class="brand-mark">F</span> FILMATE</a>
     <span>당신의 다음 인생 작품을 찾는 가장 다정한 방법.</span>
-    <span>© 2025 FILMATE. MADE FOR STORY LOVERS.</span>
+    <span class="tmdb-credit"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener" aria-label="TMDB"><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue.svg" alt="TMDB"></a><span>TMDB 포스터 출처 · 각 이미지의 권리는 해당 권리자에게 있습니다.</span></span>
   </footer>
 
   <script>
     const catalog = [
-      { title: "리틀 포레스트", type: "MOVIE", genre: "drama", mood: "comfort", runtime: "short", runtimeLabel: "103분", country: "KR", emotion: "comfort", ending: "happy", year: "2018", platforms: ["Netflix"], description: "잠시 멈춰 선 마음에 건네는, 계절처럼 다정한 한 끼.", image: "photo-1470252649378-9c29740c9fa8" },
-      { title: "나의 아저씨", type: "SERIES", genre: "drama", mood: "comfort", runtime: "series", runtimeLabel: "회당 약 79분", country: "KR", emotion: "comfort", ending: "bittersweet", year: "2018", platforms: ["Netflix", "TVING"], description: "서로의 무게를 알아본 두 사람이 건네는 깊고 조용한 위로.", image: "photo-1519608487953-e999c86e7455" },
-      { title: "인사이드 아웃", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", runtimeLabel: "95분", country: "US", emotion: "joy", ending: "happy", year: "2015", platforms: ["Disney+"], description: "마음속 감정들과 함께 자라나는 모든 이들을 위한 이야기.", image: "photo-1534447677768-be436bb09401" },
-      { title: "나이브스 아웃", type: "MOVIE", genre: "mystery", mood: "thrill", runtime: "short", runtimeLabel: "131분", country: "US", emotion: "tension", ending: "happy", year: "2019", platforms: ["Netflix", "Watcha", "TVING"], description: "독특한 저택을 무대로 펼쳐지는 유쾌하고 세련된 추리극.", image: "photo-1518709268805-4e9042af9f23" },
-      { title: "시그널", type: "SERIES", genre: "mystery", mood: "thrill", runtime: "series", runtimeLabel: "회당 약 72분", country: "KR", emotion: "tension", ending: "open", year: "2016", platforms: ["Netflix", "Wavve", "TVING"], description: "시간을 넘어 연결된 무전기로 장기 미제 사건을 다시 들여다보는 수사극.", image: "photo-1519608487953-e999c86e7455" },
-      { title: "너의 이름은.", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", runtimeLabel: "106분", country: "JP", emotion: "inspiration", ending: "bittersweet", year: "2016", platforms: ["Wavve", "Watcha"], description: "서로 다른 일상을 살아가는 두 청춘이 특별한 인연을 찾아가는 이야기.", image: "photo-1500530855697-b586d89ba3ee" },
-      { title: "비포 선라이즈", type: "MOVIE", genre: "romance", mood: "romance", runtime: "short", runtimeLabel: "105분", country: "US", emotion: "inspiration", ending: "open", year: "1995", platforms: ["Wavve"], description: "낯선 도시에서 만난 두 사람이 밤새 나누는 솔직한 대화.", image: "photo-1470770841072-f978cf4d019e" },
-      { title: "사랑의 이해", type: "SERIES", genre: "romance", mood: "romance", runtime: "series", runtimeLabel: "회당 약 75분", country: "KR", emotion: "tension", ending: "bittersweet", year: "2022", platforms: ["Netflix", "TVING"], description: "사랑 앞에 선 네 사람의 마음을 섬세하게 비추는 멜로.", image: "photo-1518837695005-2083093ee35b" },
-      { title: "하울의 움직이는 성", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", runtimeLabel: "119분", country: "JP", emotion: "comfort", ending: "happy", year: "2004", platforms: ["Netflix", "Wavve"], description: "마법이 살아 있는 세계를 여행하며 용기와 다정함을 만나는 이야기.", image: "photo-1470252649378-9c29740c9fa8" },
-      { title: "건축학개론", type: "MOVIE", genre: "romance", mood: "comfort", runtime: "short", runtimeLabel: "118분", country: "KR", emotion: "inspiration", ending: "bittersweet", year: "2012", platforms: ["Netflix", "Wavve", "Watcha", "TVING"], description: "한 집을 함께 지으며 오래된 기억과 마음을 돌아보는 멜로.", image: "photo-1470770841072-f978cf4d019e" },
-      { title: "기묘한 이야기", type: "SERIES", genre: "mystery", mood: "wonder", runtime: "series", runtimeLabel: "회당 약 60분", country: "US", emotion: "tension", ending: "open", year: "2016", platforms: ["Netflix"], description: "작은 마을의 친구들이 낯선 현상과 마주하며 펼치는 모험.", image: "photo-1519608487953-e999c86e7455" },
-      { title: "코코", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", runtimeLabel: "105분", country: "US", emotion: "joy", ending: "happy", year: "2017", platforms: ["Disney+"], description: "음악과 가족의 소중함을 되새기는 따뜻한 판타지 여정.", image: "photo-1500530855697-b586d89ba3ee" }
+      { title: "리틀 포레스트", englishTitle: "Little Forest", type: "MOVIE", genre: "drama", mood: "comfort", runtime: "short", runtimeLabel: "103분", country: "KR", emotion: "comfort", ending: "happy", year: "2018", platforms: ["Netflix"], description: "잠시 멈춰 선 마음에 건네는, 계절처럼 다정한 한 끼.", posterUrl: "https://talkimg.imbc.com/TVianUpload/tvian/TViews/image/2018/01/30/2b0ee5b7-93e9-4d22-8024-9b6e110f09f7.jpg" },
+      { title: "나의 아저씨", englishTitle: "My Mister", type: "SERIES", genre: "drama", mood: "comfort", runtime: "series", runtimeLabel: "16부작 · 회당 약 79분", country: "KR", emotion: "comfort", ending: "bittersweet", year: "2018", platforms: ["Netflix", "TVING"], description: "서로의 무게를 알아본 두 사람이 건네는 깊고 조용한 위로.", posterUrl: "https://pics.filmaffinity.com/My_Mister_TV_Series-405002429-large.jpg" },
+      { title: "인사이드 아웃", englishTitle: "Inside Out", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", runtimeLabel: "95분", country: "US", emotion: "joy", ending: "happy", year: "2015", platforms: ["Disney+"], description: "마음속 감정들과 함께 자라나는 모든 이들을 위한 이야기.", posterUrl: "https://image.tmdb.org/t/p/w500/4PGUpeYBhuE6LVXhHgPpzi6npMs.jpg" },
+      { title: "나이브스 아웃", englishTitle: "Knives Out", type: "MOVIE", genre: "mystery", mood: "thrill", runtime: "short", runtimeLabel: "131분", country: "US", emotion: "tension", ending: "happy", year: "2019", platforms: ["Netflix", "Watcha", "TVING"], description: "독특한 저택을 무대로 펼쳐지는 유쾌하고 세련된 추리극.", posterUrl: "https://image.tmdb.org/t/p/w500/iR8L2XHA72wmYHc6O8LZmwV5hd5.jpg" },
+      { title: "시그널", englishTitle: "Signal", type: "SERIES", genre: "mystery", mood: "thrill", runtime: "series", runtimeLabel: "16부작 · 회당 약 72분", country: "KR", emotion: "tension", ending: "open", year: "2016", platforms: ["Netflix", "Wavve", "TVING"], description: "시간을 넘어 연결된 무전기로 장기 미제 사건을 다시 들여다보는 수사극.", posterUrl: "https://cdn.moviepilot.de/files/be79a0d8c40433f1fce509c6858d70723a05c52c19c78305eec733aee7b1/copyright/5.jpg" },
+      { title: "너의 이름은.", englishTitle: "Your Name.", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", runtimeLabel: "106분", country: "JP", emotion: "inspiration", ending: "bittersweet", year: "2016", platforms: ["Wavve", "Watcha"], description: "서로 다른 일상을 살아가는 두 청춘이 특별한 인연을 찾아가는 이야기.", posterUrl: "https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg" },
+      { title: "비포 선라이즈", englishTitle: "Before Sunrise", type: "MOVIE", genre: "romance", mood: "romance", runtime: "short", runtimeLabel: "105분", country: "US", emotion: "inspiration", ending: "open", year: "1995", platforms: ["Wavve"], description: "낯선 도시에서 만난 두 사람이 밤새 나누는 솔직한 대화.", posterUrl: "https://www.harshmode.com/wp-content/uploads/2024/06/BeforeSunrise-scaled.jpg" },
+      { title: "사랑의 이해", englishTitle: "The Interest of Love", type: "SERIES", genre: "romance", mood: "romance", runtime: "series", runtimeLabel: "16부작 · 회당 약 75분", country: "KR", emotion: "tension", ending: "bittersweet", year: "2022", platforms: ["Netflix", "TVING"], description: "사랑 앞에 선 네 사람의 마음을 섬세하게 비추는 멜로.", posterUrl: "https://image.tmdb.org/t/p/w500/nZIu8MWiAfC2CmZ3hdT9FdfQEEZ.jpg" },
+      { title: "하울의 움직이는 성", englishTitle: "Howl's Moving Castle", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", runtimeLabel: "119분", country: "JP", emotion: "comfort", ending: "happy", year: "2004", platforms: ["Netflix", "Wavve"], description: "마법이 살아 있는 세계를 여행하며 용기와 다정함을 만나는 이야기.", posterUrl: "https://static.wikia.nocookie.net/studio-ghibli/images/c/cd/Howl_Japan_Poster.png/revision/latest/scale-to-width-down/1200?cb=20240612233116" },
+      { title: "건축학개론", englishTitle: "Architecture 101", type: "MOVIE", genre: "romance", mood: "comfort", runtime: "short", runtimeLabel: "118분", country: "KR", emotion: "inspiration", ending: "bittersweet", year: "2012", platforms: ["Netflix", "Wavve", "Watcha", "TVING"], description: "한 집을 함께 지으며 오래된 기억과 마음을 돌아보는 멜로.", posterUrl: "https://t1.daumcdn.net/news/202105/25/feelthemovie/20210525104650341hswz.jpg" },
+      { title: "기묘한 이야기", englishTitle: "Stranger Things", type: "SERIES", genre: "mystery", mood: "wonder", runtime: "series", runtimeLabel: "5시즌 · 42부작", country: "US", emotion: "tension", ending: "open", year: "2016", platforms: ["Netflix"], description: "작은 마을의 친구들이 낯선 현상과 마주하며 펼치는 모험.", posterUrl: "https://image.tmdb.org/t/p/w500/56v2KjBlU4XaOv9rVYEQypROD7P.jpg" },
+      { title: "코코", englishTitle: "Coco", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", runtimeLabel: "105분", country: "US", emotion: "joy", ending: "happy", year: "2017", platforms: ["Disney+"], description: "음악과 가족의 소중함을 되새기는 따뜻한 판타지 여정.", posterUrl: "https://image.tmdb.org/t/p/w500/ywkEW12j0wRy4sOBar15QEVwFMN.jpg" }
     ];
 
     const savedWorksKey = "filmate-saved-works";
@@ -657,6 +676,8 @@
     }
     const savedWorks = readSavedWorks();
     const genreNames = { drama: "드라마", mystery: "미스터리", romance: "로맨스", fantasy: "판타지" };
+    const typeNames = { MOVIE: "영화", SERIES: "드라마", ANIMATION: "애니메이션" };
+    const countryNamesShort = { KR: "한국", US: "미국", JP: "일본" };
     function persistSavedWorks() {
       try { localStorage.setItem(savedWorksKey, JSON.stringify([...savedWorks])); } catch {}
     }
@@ -671,11 +692,14 @@
       collectionGrid.innerHTML = savedItems.map(item => `
         <article class="collection-card">
           <div class="collection-poster">
-            <img src="https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=600&q=80" alt="${item.title} 포스터" loading="lazy">
+            <img src="${item.posterUrl}" alt="${item.title}" loading="lazy">
             <button class="collection-heart" type="button" data-remove-saved="${item.title}" aria-label="${item.title} 컬렉션에서 제거" aria-pressed="true"><span aria-hidden="true">♥</span></button>
+            <div class="collection-overlay"><p>${item.description}</p><a class="detail-link" href="https://www.themoviedb.org/search?query=${encodeURIComponent(item.englishTitle)}" target="_blank" rel="noopener">상세 정보 보기 ↗</a></div>
           </div>
           <h3>${item.title}</h3>
-          <p>${genreNames[item.genre] || "작품"}</p>
+          <p class="collection-title-en">${item.englishTitle}</p>
+          <p>${typeNames[item.type]} · ${item.year} · ${countryNamesShort[item.country]} · ${genreNames[item.genre]} · ${item.runtimeLabel}</p>
+          <div class="platform-list collection-platforms" aria-label="시청 가능 OTT">${item.platforms.map(platform => `<span class="platform-tag">${platform}</span>`).join("")}</div>
         </article>`).join("");
     }
 
@@ -767,16 +791,19 @@
       document.getElementById("result-description").textContent = `선택한 취향을 바탕으로 골랐어요. ${preferences.join(" · ")}`;
       document.getElementById("result-grid").innerHTML = ranked.map((item, index) => `
         <article class="result-card">
-          <div class="ticket-poster" role="img" aria-label="${item.title} 작품 이미지" style="background-image:linear-gradient(0deg,rgba(0,0,0,.32),transparent 55%),url('https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=800&q=80')">
+          <div class="ticket-poster">
+            <img class="ticket-poster-image" src="${item.posterUrl}" alt="${item.title}" loading="lazy">
+            <button class="poster-heart save-button" type="button" data-save-title="${item.title}" aria-label="${item.title} ${savedWorks.has(item.title) ? "저장 취소" : "작품 저장"}" aria-pressed="${savedWorks.has(item.title)}"><span aria-hidden="true">${savedWorks.has(item.title) ? "♥" : "♡"}</span></button>
+            <div class="ticket-overlay"><p>${item.description}</p><a class="detail-link" href="https://www.themoviedb.org/search?query=${encodeURIComponent(item.englishTitle)}" target="_blank" rel="noopener">상세 정보 보기 ↗</a></div>
             <span class="ticket-rank">FILMATE PICK 0${index + 1}</span>
           </div>
           <div class="result-copy">
             <div class="ticket-topline">
-              <div class="result-meta">${item.type} &nbsp;·&nbsp; RECOMMENDED ${index + 1}</div>
-              <button class="save-button" type="button" data-save-title="${item.title}" aria-pressed="${savedWorks.has(item.title)}">${savedWorks.has(item.title) ? "✓ 저장됨" : "♡ 작품 저장"}</button>
+              <div class="result-meta">${typeNames[item.type]} &nbsp;·&nbsp; RECOMMENDED ${index + 1}</div>
             </div>
             <h4>${item.title}</h4>
-            <p class="result-specs"><span>${item.year}년</span><span>${genreNames[item.genre]}</span><span>${item.runtimeLabel}</span></p>
+            <p class="result-title-en">${item.englishTitle}</p>
+            <p class="result-specs"><span>${item.year}년 · ${countryNamesShort[item.country]}</span><span>${genreNames[item.genre]}</span><span>${item.runtimeLabel}</span></p>
             <p class="ticket-summary">${item.description}</p>
             <div class="match-head"><span>취향 일치도</span><strong>${item.matchPercent}%</strong></div>
             <div class="match-track" role="progressbar" aria-label="${item.title} 취향 일치도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${item.matchPercent}"><div class="match-fill" style="width:${item.matchPercent}%"></div></div>
@@ -807,12 +834,14 @@
       if (savedWorks.has(title)) {
         savedWorks.delete(title);
         button.setAttribute("aria-pressed", "false");
-        button.textContent = "♡ 작품 저장";
+        button.setAttribute("aria-label", `${title} 작품 저장`);
+        button.innerHTML = '<span aria-hidden="true">♡</span>';
         document.getElementById("result-status").textContent = `${title} 저장을 취소했어요.`;
       } else {
         savedWorks.add(title);
         button.setAttribute("aria-pressed", "true");
-        button.textContent = "✓ 저장됨";
+        button.setAttribute("aria-label", `${title} 저장 취소`);
+        button.innerHTML = '<span aria-hidden="true">♥</span>';
         document.getElementById("result-status").textContent = `${title}을(를) MY LIST에 저장했어요.`;
       }
       persistSavedWorks();
@@ -829,7 +858,8 @@
       document.querySelectorAll("[data-save-title]").forEach(saveButton => {
         if (saveButton.dataset.saveTitle === title) {
           saveButton.setAttribute("aria-pressed", "false");
-          saveButton.textContent = "♡ 작품 저장";
+          saveButton.setAttribute("aria-label", `${title} 작품 저장`);
+          saveButton.innerHTML = '<span aria-hidden="true">♡</span>';
         }
       });
       document.getElementById("result-status").textContent = `${title}을(를) MY LIST에서 제거했어요.`;
