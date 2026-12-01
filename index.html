@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="당신의 취향을 읽고, 오래 기억될 영화와 시리즈를 추천하는 FILMATE.">
+  <title>FILMATE — 당신의 다음 인생 작품</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #121212;
+      --surface: #1c1b1b;
+      --card: #292929;
+      --muted: #aaa39a;
+      --ivory: #f5efe6;
+      --gold: #d4b483;
+      --burgundy: #741d35;
+      --line: rgba(245, 239, 230, .12);
+      --serif: "Noto Serif KR", Georgia, serif;
+      --sans: "DM Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--ivory);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    .topbar {
+      position: absolute;
+      z-index: 3;
+      inset: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      width: 100%;
+      height: 88px;
+      padding: 0 7.2%;
+      margin: 0 auto;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .19em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: 36px; color: #d3ccc2; font-size: 13px; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      padding: 11px 18px;
+      border: 1px solid rgba(212, 180, 131, .6);
+      border-radius: 3px;
+      color: var(--gold);
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--black) !important; }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 690px;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(18,18,18,.98) 0%, rgba(18,18,18,.82) 37%, rgba(18,18,18,.18) 100%),
+        linear-gradient(0deg, var(--black) 0%, transparent 32%, rgba(18,18,18,.22) 100%),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2000&q=85") center 48% / cover;
+    }
+    .hero::after {
+      position: absolute;
+      right: 12%;
+      bottom: 12%;
+      width: 310px;
+      height: 310px;
+      border: 1px solid rgba(212, 180, 131, .12);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 36px rgba(212, 180, 131, .025), 0 0 0 72px rgba(212, 180, 131, .02);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; width: min(680px, 100%); padding: 105px 0 52px 11.5%; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 30px; height: 1px; background: var(--gold); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      margin: 24px 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(42px, 5.3vw, 72px);
+      font-weight: 500;
+      letter-spacing: -.075em;
+      line-height: 1.36;
+    }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-copy { max-width: 430px; margin-bottom: 32px; color: #c3bdb5; font-size: 14px; line-height: 1.95; }
+    .primary-button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 3px;
+      background: var(--burgundy);
+      color: var(--ivory);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .primary-button:hover { transform: translateY(-2px); background: #8d2944; }
+    .primary-button span { color: var(--gold); font-size: 18px; }
+    .hero-note { display: block; margin-top: 15px; color: #918a83; font-size: 11px; }
+
+    .section { max-width: 1190px; margin: 0 auto; padding: 90px 34px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    .section-heading h2 {
+      margin: 12px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(25px, 3vw, 35px);
+      font-weight: 500;
+      letter-spacing: -.06em;
+    }
+    .section-heading p { max-width: 340px; margin-bottom: 2px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .mood-section { padding-top: 45px; }
+    .mood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .mood-card {
+      position: relative;
+      min-height: 190px;
+      display: flex;
+      align-items: end;
+      overflow: hidden;
+      padding: 19px;
+      border: 1px solid rgba(245,239,230,.1);
+      border-radius: 4px;
+      background-position: center;
+      background-size: cover;
+      isolation: isolate;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .mood-card::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(12,12,12,.92), rgba(12,12,12,.08)); content: ""; }
+    .mood-card:hover { transform: translateY(-4px); border-color: rgba(212,180,131,.55); }
+    .mood-card strong { display: block; font-family: var(--serif); font-size: 17px; font-weight: 500; }
+    .mood-card span { display: block; margin-top: 5px; color: #c1b8ae; font-size: 10px; letter-spacing: .04em; }
+
+    .test-wrap { background: linear-gradient(135deg, #1d1718, #171616 55%, #1b1714); border-top: 1px solid rgba(212,180,131,.13); border-bottom: 1px solid rgba(212,180,131,.13); }
+    .test-section { padding-top: 88px; padding-bottom: 94px; }
+    .test-section .section-heading { margin-bottom: 30px; }
+    .quiz-card {
+      padding: clamp(24px, 5vw, 52px);
+      border: 1px solid rgba(245,239,230,.1);
+      border-radius: 5px;
+      background: rgba(34,32,31,.9);
+      box-shadow: 0 24px 70px rgba(0,0,0,.24);
+    }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .step-label { color: var(--gold); font-size: 11px; letter-spacing: .13em; }
+    .step-count { color: #888078; font-size: 11px; }
+    .progress { height: 2px; margin-bottom: 34px; background: #44403d; }
+    .progress-bar { width: 33.333%; height: 100%; background: var(--gold); transition: width .3s ease; }
+    .question-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .question-title { display: block; width: 100%; margin-bottom: 9px; padding: 0; font-family: var(--serif); font-size: clamp(21px, 3vw, 28px); font-weight: 500; letter-spacing: -.05em; }
+    .question-hint { margin-bottom: 25px; color: var(--muted); font-size: 12px; }
+    .choice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    .choice {
+      position: relative;
+      display: block;
+      min-height: 76px;
+      overflow: hidden;
+      border: 1px solid rgba(245,239,230,.13);
+      border-radius: 3px;
+      background: #242323;
+      color: #d8d1c8;
+      cursor: pointer;
+      font-size: 12px;
+      transition: border-color .2s ease, background .2s ease, color .2s ease;
+    }
+    .choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .choice-content { display: block; min-height: 76px; padding: 13px 10px; }
+    .choice input:checked + .choice-content { background: rgba(116,29,53,.28); color: var(--ivory); box-shadow: inset 0 0 0 1px var(--gold); }
+    .choice:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .choice:hover { border-color: rgba(212,180,131,.6); }
+    .choice-icon { display: block; margin-bottom: 8px; color: var(--gold); font-size: 17px; }
+    .quiz-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; }
+    .text-button { padding: 12px 0; border: 0; background: transparent; color: #aaa39a; cursor: pointer; font-size: 12px; }
+    .text-button:disabled { visibility: hidden; }
+    .quiz-actions .primary-button { min-width: 138px; }
+    .quiz-error { min-height: 18px; margin: 11px 0 -12px; color: #e6a3a9; font-size: 11px; }
+
+    .results { display: none; }
+    .results.visible { display: block; animation: appear .5s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .result-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin: 14px 0 24px; }
+    .result-intro h3 { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 500; }
+    .result-intro p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .restart { padding: 9px 13px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: #d8d1c8; cursor: pointer; font-size: 11px; }
+    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .result-card { overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: #242323; }
+    .poster { position: relative; height: 195px; background-position: center; background-size: cover; }
+    .match-badge { position: absolute; top: 12px; left: 12px; padding: 6px 8px; border-radius: 2px; background: rgba(18,18,18,.8); color: var(--gold); font-size: 10px; }
+    .result-copy { padding: 15px; }
+    .result-meta { margin-bottom: 7px; color: var(--gold); font-size: 9px; letter-spacing: .12em; }
+    .result-copy h4 { margin: 0 0 7px; font-family: var(--serif); font-size: 17px; font-weight: 500; }
+    .result-copy p { margin: 0; color: #aaa39a; font-size: 11px; line-height: 1.7; }
+
+    .quote-band { padding: 77px 24px; text-align: center; background: radial-gradient(ellipse at center, rgba(116,29,53,.22), transparent 68%); }
+    .quote-mark { color: var(--gold); font-family: var(--serif); font-size: 32px; }
+    .quote-band blockquote { max-width: 700px; margin: 12px auto 16px; font-family: var(--serif); font-size: clamp(19px, 3vw, 27px); font-weight: 400; line-height: 1.7; letter-spacing: -.04em; }
+    .quote-band p { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+    footer { display: flex; justify-content: space-between; gap: 18px; padding: 25px 7.2%; border-top: 1px solid var(--line); color: #89827a; font-size: 10px; }
+    footer .brand { color: var(--ivory); font-size: 13px; }
+
+    @media (max-width: 760px) {
+      .topbar { height: 72px; padding: 0 6%; }
+      .nav-links { gap: 17px; font-size: 11px; }
+      .nav-links a:first-child { display: none; }
+      .nav-cta { padding: 9px 12px; }
+      .hero { min-height: 650px; background-position: 58% center; }
+      .hero-content { padding: 110px 7% 55px; }
+      .hero::after { right: -100px; bottom: 12%; width: 240px; height: 240px; }
+      .section { padding: 68px 6%; }
+      .mood-section { padding-top: 26px; }
+      .mood-grid { grid-template-columns: repeat(2, 1fr); }
+      .mood-card { min-height: 160px; }
+      .choice-grid { grid-template-columns: repeat(2, 1fr); }
+      .result-grid { grid-template-columns: repeat(2, 1fr); }
+      .result-card:last-child { display: none; }
+      .poster { height: 160px; }
+    }
+    @media (max-width: 440px) {
+      .brand { font-size: 16px; }
+      .nav-links { gap: 12px; }
+      .nav-cta { font-size: 10px; }
+      .hero { min-height: 620px; }
+      .hero h1 { font-size: 42px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .mood-card { min-height: 138px; padding: 13px; }
+      .mood-card strong { font-size: 15px; }
+      .quiz-card { padding: 23px 18px; }
+      .result-grid { grid-template-columns: 1fr; }
+      .result-card:last-child { display: block; }
+      .poster { height: 185px; }
+      footer { flex-direction: column; padding: 22px 6%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FILMATE 홈"><span class="brand-mark">F</span> FILMATE</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#moods">오늘의 무드</a>
+      <a href="#test">취향 테스트</a>
+      <a class="nav-cta" href="#test">작품 추천받기 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="eyebrow">YOUR NEXT FAVORITE STORY</div>
+        <h1 id="hero-title">오늘의 당신에게<br>꼭 맞는 <em>이야기</em></h1>
+        <p class="hero-copy">기분과 취향을 따라, 아직 만나지 못한 인생 작품을 찾아보세요. 당신의 다음 장면은 여기서 시작됩니다.</p>
+        <a class="primary-button" href="#test">나만의 작품 찾기 <span aria-hidden="true">→</span></a>
+        <span class="hero-note">간단한 취향 테스트 · 약 1분 소요</span>
+      </div>
+    </section>
+
+    <section class="section mood-section" id="moods">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">PICK YOUR MOOD</div>
+          <h2>지금, 어떤 이야기가 끌리나요?</h2>
+        </div>
+        <p>마음이 향하는 분위기를 골라보세요.<br>취향에 꼭 맞는 작품을 준비했어요.</p>
+      </div>
+      <div class="mood-grid">
+        <a class="mood-card" href="#test" style="background-image:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=80')">
+          <div><strong>마음이 따뜻해지는</strong><span>잔잔한 위로와 여운</span></div>
+        </a>
+        <a class="mood-card" href="#test" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80')">
+          <div><strong>깊이 빠져드는</strong><span>치밀한 서사와 몰입감</span></div>
+        </a>
+        <a class="mood-card" href="#test" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80')">
+          <div><strong>설렘이 필요한</strong><span>두근거리는 로맨스</span></div>
+        </a>
+        <a class="mood-card" href="#test" style="background-image:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80')">
+          <div><strong>새로운 세계로</strong><span>상상 너머의 모험</span></div>
+        </a>
+      </div>
+    </section>
+
+    <div class="test-wrap" id="test">
+      <section class="section test-section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">A LITTLE ABOUT YOU</div>
+            <h2>당신의 취향을 들려주세요</h2>
+          </div>
+          <p>몇 가지 질문에 답하면<br>FILMATE가 당신만의 리스트를 만들어요.</p>
+        </div>
+
+        <div class="quiz-card" id="quiz">
+          <form id="quiz-form">
+          <div class="quiz-top">
+            <span class="step-label" id="step-label">STEP 01 &nbsp;·&nbsp; MOOD</span>
+            <span class="step-count" id="step-count">01 / 03</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="테스트 진행률" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div id="question-area" aria-live="polite"></div>
+          <p class="quiz-error" id="quiz-error" role="status"></p>
+          <div class="quiz-actions">
+            <button class="text-button" id="back-button" type="button" disabled>← 이전</button>
+            <button class="primary-button" id="next-button" type="submit">다음 질문 <span aria-hidden="true">→</span></button>
+          </div>
+          </form>
+        </div>
+
+        <div class="results" id="results" aria-live="polite">
+          <div class="result-intro">
+            <div>
+              <h3 id="result-title" tabindex="-1">당신을 위한 이야기</h3>
+              <p id="result-description"></p>
+            </div>
+            <button class="restart" id="restart-button" type="button">취향 다시 고르기 ↗</button>
+          </div>
+          <div class="result-grid" id="result-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="quote-band" aria-label="FILMATE 소개">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <blockquote>수많은 이야기 속에서<br>당신의 이야기를 만나는 순간.</blockquote>
+      <p>FIND A STORY THAT FEELS LIKE YOU &nbsp; · &nbsp; FILMATE</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#"><span class="brand-mark">F</span> FILMATE</a>
+    <span>당신의 다음 인생 작품을 찾는 가장 다정한 방법.</span>
+    <span>© 2025 FILMATE. MADE FOR STORY LOVERS.</span>
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        label: "MOOD",
+        title: "오늘, 어떤 기분에 가까운가요?",
+        hint: "지금 마음에 가장 가까운 분위기 하나를 골라주세요.",
+        options: [
+          { value: "comfort", icon: "☼", title: "포근한 위로", sub: "잔잔하고 따뜻하게" },
+          { value: "thrill", icon: "✦", title: "짜릿한 몰입", sub: "긴장감 넘치게" },
+          { value: "romance", icon: "♡", title: "설레는 두근거림", sub: "마음이 몽글몽글" },
+          { value: "wonder", icon: "✧", title: "낯선 세계의 모험", sub: "상상력을 펼치며" }
+        ]
+      },
+      {
+        label: "GENRE",
+        title: "가장 좋아하는 장르는 무엇인가요?",
+        hint: "평소 자주 찾거나, 오늘 보고 싶은 장르를 선택해보세요.",
+        options: [
+          { value: "drama", icon: "◈", title: "드라마", sub: "인물과 감정의 이야기" },
+          { value: "mystery", icon: "⌕", title: "미스터리", sub: "단서를 따라가는 재미" },
+          { value: "romance", icon: "♡", title: "로맨스", sub: "사랑과 관계의 순간" },
+          { value: "fantasy", icon: "✧", title: "판타지·애니", sub: "상상 속 새로운 세계" }
+        ]
+      },
+      {
+        label: "RUNTIME",
+        title: "오늘은 어느 정도의 시간이 있나요?",
+        hint: "지금 즐기기 좋은 러닝타임으로 골라드릴게요.",
+        options: [
+          { value: "short", icon: "◷", title: "가볍게 한 편", sub: "2시간 안팎" },
+          { value: "series", icon: "▤", title: "천천히 정주행", sub: "시리즈도 좋아요" },
+          { value: "any", icon: "∞", title: "시간은 상관없어요", sub: "좋은 작품이라면" },
+          { value: "animation", icon: "✦", title: "애니메이션 한 편", sub: "따뜻한 여운까지" }
+        ]
+      }
+    ];
+
+    const catalog = [
+      { title: "리틀 포레스트", type: "MOVIE", genre: "drama", mood: "comfort", runtime: "short", year: "2018", description: "잠시 멈춰 선 마음에 건네는, 계절처럼 다정한 한 끼.", image: "photo-1470252649378-9c29740c9fa8" },
+      { title: "나의 아저씨", type: "SERIES", genre: "drama", mood: "comfort", runtime: "series", year: "2018", description: "서로의 무게를 알아본 두 사람이 건네는 깊고 조용한 위로.", image: "photo-1519608487953-e999c86e7455" },
+      { title: "인사이드 아웃", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", year: "2015", description: "마음속 감정들과 함께 자라나는 모든 이들을 위한 이야기.", image: "photo-1534447677768-be436bb09401" },
+      { title: "나이브스 아웃", type: "MOVIE", genre: "mystery", mood: "thrill", runtime: "short", year: "2019", description: "한 저택에 모인 용의자들, 반전 위에 쌓이는 유쾌한 추리극.", image: "photo-1518709268805-4e9042af9f23" },
+      { title: "시그널", type: "SERIES", genre: "mystery", mood: "thrill", runtime: "series", year: "2016", description: "시간을 넘어 연결된 무전기, 끝까지 눈을 뗄 수 없는 사건들.", image: "photo-1519608487953-e999c86e7455" },
+      { title: "너의 이름은.", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", year: "2016", description: "서로 다른 시간을 사는 두 사람이 기적처럼 이어지는 순간.", image: "photo-1500530855697-b586d89ba3ee" },
+      { title: "비포 선라이즈", type: "MOVIE", genre: "romance", mood: "romance", runtime: "short", year: "1995", description: "낯선 도시에서 시작된, 밤새 이어지는 가장 솔직한 대화.", image: "photo-1470770841072-f978cf4d019e" },
+      { title: "사랑의 이해", type: "SERIES", genre: "romance", mood: "romance", runtime: "series", year: "2022", description: "사랑 앞에 선 네 사람의 마음을 섬세하게 비추는 멜로.", image: "photo-1518837695005-2083093ee35b" },
+      { title: "하울의 움직이는 성", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", year: "2004", description: "마법과 용기가 반짝이는 세계에서 발견하는 사랑의 의미.", image: "photo-1470252649378-9c29740c9fa8" },
+      { title: "건축학개론", type: "MOVIE", genre: "romance", mood: "comfort", runtime: "short", year: "2012", description: "첫사랑의 기억과 함께 천천히 쌓아 올리는 담백한 여운.", image: "photo-1470770841072-f978cf4d019e" },
+      { title: "기묘한 이야기", type: "SERIES", genre: "mystery", mood: "wonder", runtime: "series", year: "2016", description: "작은 마을의 비밀을 쫓는 친구들, 미지의 세계로 향하는 모험.", image: "photo-1519608487953-e999c86e7455" },
+      { title: "코코", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", year: "2017", description: "기억과 음악, 가족의 사랑이 오랫동안 마음에 남는 여정.", image: "photo-1500530855697-b586d89ba3ee" }
+    ];
+
+    const answers = [null, null, null];
+    let currentStep = 0;
+    const questionArea = document.getElementById("question-area");
+    const quizForm = document.getElementById("quiz-form");
+    const nextButton = document.getElementById("next-button");
+    const backButton = document.getElementById("back-button");
+    const quizError = document.getElementById("quiz-error");
+    const progressBar = document.getElementById("progress-bar");
+    const progress = document.querySelector('[role="progressbar"]');
+
+    function renderQuestion() {
+      const question = questions[currentStep];
+      document.getElementById("step-label").textContent = `STEP 0${currentStep + 1}  ·  ${question.label}`;
+      document.getElementById("step-count").textContent = `0${currentStep + 1} / 03`;
+      progressBar.style.width = `${((currentStep + 1) / questions.length) * 100}%`;
+      progress.setAttribute("aria-valuenow", String(currentStep + 1));
+      backButton.disabled = currentStep === 0;
+      nextButton.innerHTML = currentStep === questions.length - 1
+        ? '내 작품 만나기 <span aria-hidden="true">→</span>'
+        : '다음 질문 <span aria-hidden="true">→</span>';
+      quizError.textContent = "";
+      questionArea.innerHTML = `
+        <fieldset class="question-fieldset">
+        <legend class="question-title">${question.title}</legend>
+        <p class="question-hint">${question.hint}</p>
+        <div class="choice-grid">
+          ${question.options.map(option => `
+            <label class="choice">
+              <input type="radio" name="answer" value="${option.value}" ${answers[currentStep] === option.value ? "checked" : ""}>
+              <span class="choice-content">
+                <span class="choice-icon" aria-hidden="true">${option.icon}</span>
+                ${option.title}<br><small>${option.sub}</small>
+              </span>
+            </label>
+          `).join("")}
+        </div>
+        </fieldset>`;
+      questionArea.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener("change", () => {
+          answers[currentStep] = input.value;
+          quizError.textContent = "";
+        });
+      });
+    }
+
+    function showResults() {
+      const [mood, genre, runtime] = answers;
+      const ranked = catalog.map(item => {
+        let score = 0;
+        if (item.mood === mood) score += 4;
+        if (item.genre === genre) score += 3;
+        if (item.runtime === runtime) score += 2;
+        if (runtime === "any") score += 1;
+        return { ...item, score };
+      }).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, "ko")).slice(0, 3);
+
+      const moodNames = { comfort: "따뜻한 위로", thrill: "짜릿한 몰입", romance: "설레는 두근거림", wonder: "새로운 세계" };
+      document.getElementById("result-title").textContent = `${moodNames[mood]}를 위한 이야기`;
+      document.getElementById("result-description").textContent = "당신이 고른 취향을 바탕으로 FILMATE가 골랐어요.";
+      document.getElementById("result-grid").innerHTML = ranked.map((item, index) => `
+        <article class="result-card">
+          <div class="poster" role="img" aria-label="${item.title} 분위기 이미지" style="background-image:linear-gradient(0deg,rgba(0,0,0,.28),transparent),url('https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=800&q=80')">
+            <span class="match-badge">취향 일치 ${Math.min(99, 86 + item.score)}%</span>
+          </div>
+          <div class="result-copy">
+            <div class="result-meta">${item.type} &nbsp;·&nbsp; ${item.year} &nbsp;·&nbsp; 추천 ${index + 1}</div>
+            <h4>${item.title}</h4>
+            <p>${item.description}</p>
+          </div>
+        </article>`).join("");
+      document.getElementById("quiz").hidden = true;
+      document.getElementById("results").classList.add("visible");
+    }
+
+    quizForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!answers[currentStep]) {
+        quizError.textContent = "취향에 가까운 항목을 하나 선택해주세요.";
+        questionArea.querySelector('input[name="answer"]').focus();
+        return;
+      }
+      if (currentStep < questions.length - 1) {
+        currentStep += 1;
+        renderQuestion();
+      } else {
+        showResults();
+        document.getElementById("result-title").focus?.();
+      }
+    });
+
+    backButton.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep -= 1;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("restart-button").addEventListener("click", () => {
+      answers.fill(null);
+      currentStep = 0;
+      document.getElementById("results").classList.remove("visible");
+      document.getElementById("quiz").hidden = false;
+      renderQuestion();
+      document.getElementById("test").scrollIntoView({ behavior: "smooth" });
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
