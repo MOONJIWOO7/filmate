@@ -218,6 +218,13 @@
       box-shadow: 0 24px 70px rgba(0,0,0,.24);
     }
     .preference-form { display: grid; gap: 30px; }
+    .survey-progress { margin-bottom: 4px; }
+    .survey-progress-top { display: flex; justify-content: space-between; margin-bottom: 11px; color: var(--muted); font-size: 11px; }
+    .survey-step-label { color: var(--gold); font-weight: 600; letter-spacing: .1em; }
+    .progress-track { height: 3px; overflow: hidden; background: #44403d; }
+    .progress-fill { width: 25%; height: 100%; background: var(--gold); transition: width .3s ease; }
+    .survey-step[hidden], .survey-next[hidden], .survey-submit[hidden] { display: none; }
+    .survey-step { display: grid; gap: 30px; }
     .form-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
     .form-legend { margin-bottom: 13px; font-family: var(--serif); font-size: 18px; font-weight: 500; }
     .form-hint { margin: -5px 0 14px; color: var(--muted); font-size: 11px; line-height: 1.7; }
@@ -234,8 +241,10 @@
     .custom-select:focus-visible, .request-textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .form-label { display: block; margin-bottom: 11px; font-family: var(--serif); font-size: 18px; }
-    .form-actions { display: flex; justify-content: flex-end; }
+    .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .form-actions .primary-button { min-width: 180px; }
+    .survey-previous { min-height: 46px; padding: 0 4px; border: 0; background: transparent; color: #aaa39a; cursor: pointer; font-size: 12px; }
+    .survey-previous:disabled { visibility: hidden; }
     .quiz-error { min-height: 18px; margin: 0; color: #e6a3a9; font-size: 11px; }
 
     .results { display: none; }
@@ -389,63 +398,68 @@
         </div>
 
         <div class="quiz-card" id="quiz">
-          <form id="quiz-form" class="preference-form">
-            <fieldset class="form-fieldset">
+          <form id="quiz-form" class="preference-form" novalidate>
+            <div class="survey-progress">
+              <div class="survey-progress-top"><span class="survey-step-label" id="survey-step-label">STEP 01</span><span id="survey-step-count">01 / 04</span></div>
+              <div class="progress-track" role="progressbar" aria-label="설문 진행률" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><div class="progress-fill" id="progress-fill"></div></div>
+            </div>
+
+            <div class="survey-step" data-step="0">
+              <fieldset class="form-fieldset">
                 <legend class="form-legend">콘텐츠 유형</legend>
                 <div class="custom-choice-grid">
-                  <label class="custom-choice"><input type="radio" name="contentType" value="MOVIE" required><span>영화</span></label>
+                  <label class="custom-choice"><input type="radio" name="contentType" value="MOVIE"><span>영화</span></label>
                   <label class="custom-choice"><input type="radio" name="contentType" value="SERIES"><span>드라마</span></label>
                   <label class="custom-choice"><input type="radio" name="contentType" value="ANIMATION"><span>애니메이션</span></label>
                   <label class="custom-choice"><input type="radio" name="contentType" value="ANY"><span>모두 좋아요</span></label>
                 </div>
-            </fieldset>
+              </fieldset>
+              <fieldset class="form-fieldset">
+                <legend class="form-legend">선호 장르</legend>
+                <p class="form-hint">여러 개를 선택할 수 있어요.</p>
+                <div class="custom-choice-grid">
+                  <label class="custom-choice"><input type="checkbox" name="genre" value="drama"><span>드라마</span></label>
+                  <label class="custom-choice"><input type="checkbox" name="genre" value="mystery"><span>미스터리</span></label>
+                  <label class="custom-choice"><input type="checkbox" name="genre" value="romance"><span>로맨스</span></label>
+                  <label class="custom-choice"><input type="checkbox" name="genre" value="fantasy"><span>판타지</span></label>
+                </div>
+              </fieldset>
+            </div>
 
-            <fieldset class="form-fieldset">
-              <legend class="form-legend">선호 장르</legend>
-              <p class="form-hint">여러 개를 선택할 수 있어요.</p>
-              <div class="custom-choice-grid">
-                <label class="custom-choice"><input type="checkbox" name="genre" value="drama"><span>드라마</span></label>
-                <label class="custom-choice"><input type="checkbox" name="genre" value="mystery"><span>미스터리</span></label>
-                <label class="custom-choice"><input type="checkbox" name="genre" value="romance"><span>로맨스</span></label>
-                <label class="custom-choice"><input type="checkbox" name="genre" value="fantasy"><span>판타지</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="form-fieldset">
-              <legend class="form-legend">현재 기분</legend>
-              <div class="custom-choice-grid">
-                <label class="custom-choice"><input type="radio" name="mood" value="comfort" required><span>포근하고 차분해요</span></label>
-                <label class="custom-choice"><input type="radio" name="mood" value="thrill"><span>짜릿한 게 좋아요</span></label>
-                <label class="custom-choice"><input type="radio" name="mood" value="romance"><span>설레고 싶어요</span></label>
-                <label class="custom-choice"><input type="radio" name="mood" value="wonder"><span>새로운 게 궁금해요</span></label>
-              </div>
-            </fieldset>
-
-            <div class="form-row">
+            <div class="survey-step" data-step="1" hidden>
+              <fieldset class="form-fieldset">
+                <legend class="form-legend">현재 기분</legend>
+                <div class="custom-choice-grid">
+                  <label class="custom-choice"><input type="radio" name="mood" value="comfort"><span>포근하고 차분해요</span></label>
+                  <label class="custom-choice"><input type="radio" name="mood" value="thrill"><span>짜릿한 게 좋아요</span></label>
+                  <label class="custom-choice"><input type="radio" name="mood" value="romance"><span>설레고 싶어요</span></label>
+                  <label class="custom-choice"><input type="radio" name="mood" value="wonder"><span>새로운 게 궁금해요</span></label>
+                </div>
+              </fieldset>
               <fieldset class="form-fieldset">
                 <legend class="form-legend">원하는 감정</legend>
                 <div class="custom-choice-grid">
-                  <label class="custom-choice"><input type="radio" name="emotion" value="comfort" required><span>위로와 따뜻함</span></label>
+                  <label class="custom-choice"><input type="radio" name="emotion" value="comfort"><span>위로와 따뜻함</span></label>
                   <label class="custom-choice"><input type="radio" name="emotion" value="joy"><span>기분 좋은 웃음</span></label>
                   <label class="custom-choice"><input type="radio" name="emotion" value="tension"><span>긴장과 몰입</span></label>
                   <label class="custom-choice"><input type="radio" name="emotion" value="inspiration"><span>감동과 여운</span></label>
                 </div>
               </fieldset>
+            </div>
+
+            <div class="survey-step" data-step="2" hidden>
               <fieldset class="form-fieldset">
                 <legend class="form-legend">선호하는 결말</legend>
                 <div class="custom-choice-grid">
-                  <label class="custom-choice"><input type="radio" name="ending" value="happy" required><span>행복한 결말</span></label>
+                  <label class="custom-choice"><input type="radio" name="ending" value="happy"><span>행복한 결말</span></label>
                   <label class="custom-choice"><input type="radio" name="ending" value="open"><span>열린 결말</span></label>
                   <label class="custom-choice"><input type="radio" name="ending" value="bittersweet"><span>씁쓸해도 여운 있게</span></label>
                   <label class="custom-choice"><input type="radio" name="ending" value="any"><span>상관없어요</span></label>
                 </div>
               </fieldset>
-            </div>
-
-            <div class="form-row">
               <label>
                 <span class="form-label">제작 국가</span>
-                <select class="custom-select" name="country" required>
+                <select class="custom-select" name="country">
                   <option value="" selected disabled>국가를 선택해주세요</option>
                   <option value="any">상관없어요</option>
                   <option value="KR">한국</option>
@@ -454,9 +468,12 @@
                   <option value="other">그 외 국가</option>
                 </select>
               </label>
+            </div>
+
+            <div class="survey-step" data-step="3" hidden>
               <label>
                 <span class="form-label">시청 시간</span>
-                <select class="custom-select" name="runtime" required>
+                <select class="custom-select" name="runtime">
                   <option value="" selected disabled>시청 시간을 선택해주세요</option>
                   <option value="short">2시간 안팎으로 한 편</option>
                   <option value="series">여러 편 정주행도 좋아요</option>
@@ -464,16 +481,17 @@
                   <option value="animation">애니메이션 한 편</option>
                 </select>
               </label>
+              <label>
+                <span class="form-label">추가 요청 사항</span>
+                <textarea class="request-textarea" name="request" maxlength="500" placeholder="예: 가족과 함께 볼 수 있는 작품이면 좋겠어요."></textarea>
+              </label>
             </div>
 
-            <label>
-              <span class="form-label">추가 요청 사항</span>
-              <textarea class="request-textarea" name="request" maxlength="500" placeholder="예: 가족과 함께 볼 수 있는 작품이면 좋겠어요."></textarea>
-            </label>
-
-          <p class="quiz-error" id="quiz-error" role="status"></p>
+            <p class="quiz-error" id="quiz-error" role="status"></p>
             <div class="form-actions">
-              <button class="primary-button" type="submit">내 취향에 맞는 작품 찾기 <span aria-hidden="true">→</span></button>
+              <button class="survey-previous" id="survey-previous" type="button" disabled>← 이전 단계</button>
+              <button class="primary-button survey-next" id="survey-next" type="button">다음 단계 <span aria-hidden="true">→</span></button>
+              <button class="primary-button survey-submit" id="survey-submit" type="submit" hidden>추천 결과 확인 <span aria-hidden="true">→</span></button>
             </div>
           </form>
         </div>
@@ -522,6 +540,51 @@
 
     const quizForm = document.getElementById("quiz-form");
     const quizError = document.getElementById("quiz-error");
+    const surveySteps = [...quizForm.querySelectorAll(".survey-step")];
+    const surveyPrevious = document.getElementById("survey-previous");
+    const surveyNext = document.getElementById("survey-next");
+    const surveySubmit = document.getElementById("survey-submit");
+    const surveyProgress = document.querySelector('[role="progressbar"]');
+    const surveyStepNames = ["TYPE & GENRE", "MOOD & EMOTION", "ENDING & COUNTRY", "WATCH TIME"];
+    let currentSurveyStep = 0;
+
+    function updateSurveyStep() {
+      surveySteps.forEach((step, index) => { step.hidden = index !== currentSurveyStep; });
+      document.getElementById("survey-step-label").textContent = `STEP 0${currentSurveyStep + 1} · ${surveyStepNames[currentSurveyStep]}`;
+      document.getElementById("survey-step-count").textContent = `0${currentSurveyStep + 1} / 0${surveySteps.length}`;
+      document.getElementById("progress-fill").style.width = `${((currentSurveyStep + 1) / surveySteps.length) * 100}%`;
+      surveyProgress.setAttribute("aria-valuenow", String(currentSurveyStep + 1));
+      surveyPrevious.disabled = currentSurveyStep === 0;
+      surveyNext.hidden = currentSurveyStep === surveySteps.length - 1;
+      surveySubmit.hidden = currentSurveyStep !== surveySteps.length - 1;
+      quizError.textContent = "";
+    }
+
+    function validateSurveyStep() {
+      const activeStep = surveySteps[currentSurveyStep];
+      for (const fieldset of activeStep.querySelectorAll("fieldset")) {
+        const radio = fieldset.querySelector('input[type="radio"]');
+        if (radio && !fieldset.querySelector('input[type="radio"]:checked')) {
+          quizError.textContent = `${fieldset.querySelector("legend").textContent} 항목을 선택해주세요.`;
+          radio.focus();
+          return false;
+        }
+        const checkbox = fieldset.querySelector('input[type="checkbox"]');
+        if (checkbox && !fieldset.querySelector('input[type="checkbox"]:checked')) {
+          quizError.textContent = `${fieldset.querySelector("legend").textContent} 항목을 하나 이상 선택해주세요.`;
+          checkbox.focus();
+          return false;
+        }
+      }
+      const emptySelect = activeStep.querySelector("select") && [...activeStep.querySelectorAll("select")].find(select => !select.value);
+      if (emptySelect) {
+        quizError.textContent = `${emptySelect.closest("label").querySelector(".form-label").textContent} 항목을 선택해주세요.`;
+        emptySelect.focus();
+        return false;
+      }
+      quizError.textContent = "";
+      return true;
+    }
 
     function showResults() {
       const formData = new FormData(quizForm);
@@ -573,25 +636,42 @@
       document.getElementById("results").classList.add("visible");
     }
 
+    surveyNext.addEventListener("click", () => {
+      if (!validateSurveyStep()) return;
+      currentSurveyStep += 1;
+      updateSurveyStep();
+    });
+
+    surveyPrevious.addEventListener("click", () => {
+      if (currentSurveyStep === 0) return;
+      currentSurveyStep -= 1;
+      updateSurveyStep();
+    });
+
+    quizForm.addEventListener("change", () => { quizError.textContent = ""; });
+
     quizForm.addEventListener("submit", event => {
       event.preventDefault();
-      if (!quizForm.reportValidity()) return;
-      if (!quizForm.querySelector('input[name="genre"]:checked')) {
-        quizError.textContent = "선호하는 장르를 하나 이상 선택해주세요.";
-        quizForm.querySelector('input[name="genre"]').focus();
+      if (!validateSurveyStep()) return;
+      if (currentSurveyStep < surveySteps.length - 1) {
+        currentSurveyStep += 1;
+        updateSurveyStep();
         return;
       }
-      quizError.textContent = "";
       showResults();
       document.getElementById("result-title").focus();
     });
 
     document.getElementById("restart-button").addEventListener("click", () => {
       quizForm.reset();
+      currentSurveyStep = 0;
+      updateSurveyStep();
       document.getElementById("results").classList.remove("visible");
       document.getElementById("quiz").hidden = false;
       document.getElementById("test").scrollIntoView({ behavior: "smooth" });
     });
+
+    updateSurveyStep();
   </script>
 </body>
 </html>
