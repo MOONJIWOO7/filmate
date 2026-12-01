@@ -166,6 +166,27 @@
     }
     .section-heading p { max-width: 340px; margin-bottom: 2px; color: var(--muted); font-size: 12px; line-height: 1.8; }
     .mood-section { padding-top: 45px; }
+    .category-section { padding-top: 72px; padding-bottom: 58px; }
+    .category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .category-card {
+      position: relative;
+      display: flex;
+      min-height: 340px;
+      align-items: end;
+      overflow: hidden;
+      border: 1px solid rgba(245,239,230,.12);
+      border-radius: 5px;
+      background: #242323;
+      isolation: isolate;
+      transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease;
+    }
+    .category-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+    .category-card::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(12,12,12,.9), rgba(12,12,12,.04) 75%); content: ""; }
+    .category-card:hover, .category-card:focus-visible { transform: scale(1.035); border-color: rgba(212,180,131,.72); box-shadow: 0 18px 42px rgba(0,0,0,.34); }
+    .category-card:hover img, .category-card:focus-visible img { transform: scale(1.08); }
+    .category-card-copy { padding: 25px; }
+    .category-card-copy span { display: block; margin-bottom: 8px; color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .18em; }
+    .category-card-copy h3 { margin: 0; font-family: var(--serif); font-size: 25px; font-weight: 500; letter-spacing: -.04em; }
     .mood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .mood-card {
       position: relative;
@@ -262,6 +283,11 @@
       .hero::after { right: -100px; bottom: 12%; width: 240px; height: 240px; }
       .section { padding: 68px 6%; }
       .mood-section { padding-top: 26px; }
+      .category-section { padding-top: 52px; padding-bottom: 42px; }
+      .category-grid { gap: 12px; }
+      .category-card { min-height: 260px; }
+      .category-card-copy { padding: 18px; }
+      .category-card-copy h3 { font-size: 21px; }
       .mood-grid { grid-template-columns: repeat(2, 1fr); }
       .mood-card { min-height: 160px; }
       .choice-grid { grid-template-columns: repeat(2, 1fr); }
@@ -281,6 +307,8 @@
       .section-heading { display: block; }
       .section-heading p { margin-top: 12px; }
       .mood-card { min-height: 138px; padding: 13px; }
+      .category-grid { grid-template-columns: 1fr; gap: 14px; }
+      .category-card { min-height: 230px; }
       .mood-card strong { font-size: 15px; }
       .quiz-card { padding: 23px 18px; }
       .result-grid { grid-template-columns: 1fr; }
@@ -311,6 +339,30 @@
         <h1 id="hero-title">당신의 인생에<br><em>남을 한 편.</em></h1>
         <p class="hero-copy">수많은 이야기 중, 당신을 위한 특별한 작품을 만나보세요.</p>
         <a class="primary-button" href="#test">나의 인생 작품 찾기 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section category-section" id="categories" aria-labelledby="category-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">CHOOSE YOUR FORMAT</div>
+          <h2 id="category-title">어떤 작품을 찾고 있나요?</h2>
+        </div>
+        <p>보고 싶은 콘텐츠 유형을 선택해<br>새로운 이야기를 만나보세요.</p>
+      </div>
+      <div class="category-grid">
+        <a class="category-card" href="#test" aria-label="영화 추천 보러 가기">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="영화관의 스크린과 좌석" loading="lazy">
+          <div class="category-card-copy"><span>FEATURE FILMS</span><h3>영화</h3></div>
+        </a>
+        <a class="category-card" href="#test" aria-label="드라마 추천 보러 가기">
+          <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="별이 빛나는 밤하늘" loading="lazy">
+          <div class="category-card-copy"><span>DRAMA SERIES</span><h3>드라마</h3></div>
+        </a>
+        <a class="category-card" href="#test" aria-label="애니메이션 추천 보러 가기">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="환상적인 자연 풍경" loading="lazy">
+          <div class="category-card-copy"><span>ANIMATION</span><h3>애니메이션</h3></div>
+        </a>
       </div>
     </section>
 
