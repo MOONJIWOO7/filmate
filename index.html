@@ -217,39 +217,26 @@
       background: rgba(34,32,31,.9);
       box-shadow: 0 24px 70px rgba(0,0,0,.24);
     }
-    .quiz-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
-    .step-label { color: var(--gold); font-size: 11px; letter-spacing: .13em; }
-    .step-count { color: #888078; font-size: 11px; }
-    .progress { height: 2px; margin-bottom: 34px; background: #44403d; }
-    .progress-bar { width: 33.333%; height: 100%; background: var(--gold); transition: width .3s ease; }
-    .question-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-    .question-title { display: block; width: 100%; margin-bottom: 9px; padding: 0; font-family: var(--serif); font-size: clamp(21px, 3vw, 28px); font-weight: 500; letter-spacing: -.05em; }
-    .question-hint { margin-bottom: 25px; color: var(--muted); font-size: 12px; }
-    .choice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
-    .choice {
-      position: relative;
-      display: block;
-      min-height: 76px;
-      overflow: hidden;
-      border: 1px solid rgba(245,239,230,.13);
-      border-radius: 3px;
-      background: #242323;
-      color: #d8d1c8;
-      cursor: pointer;
-      font-size: 12px;
-      transition: border-color .2s ease, background .2s ease, color .2s ease;
-    }
-    .choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-    .choice-content { display: block; min-height: 76px; padding: 13px 10px; }
-    .choice input:checked + .choice-content { background: rgba(116,29,53,.28); color: var(--ivory); box-shadow: inset 0 0 0 1px var(--gold); }
-    .choice:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .choice:hover { border-color: rgba(212,180,131,.6); }
-    .choice-icon { display: block; margin-bottom: 8px; color: var(--gold); font-size: 17px; }
-    .quiz-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; }
-    .text-button { padding: 12px 0; border: 0; background: transparent; color: #aaa39a; cursor: pointer; font-size: 12px; }
-    .text-button:disabled { visibility: hidden; }
-    .quiz-actions .primary-button { min-width: 138px; }
-    .quiz-error { min-height: 18px; margin: 11px 0 -12px; color: #e6a3a9; font-size: 11px; }
+    .preference-form { display: grid; gap: 30px; }
+    .form-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .form-legend { margin-bottom: 13px; font-family: var(--serif); font-size: 18px; font-weight: 500; }
+    .form-hint { margin: -5px 0 14px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .custom-choice-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .custom-choice { position: relative; display: block; min-width: 0; cursor: pointer; }
+    .custom-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .custom-choice span { display: flex; min-height: 52px; align-items: center; justify-content: center; padding: 10px; border: 1px solid rgba(245,239,230,.14); border-radius: 3px; background: #242323; color: #d8d1c8; text-align: center; font-size: 12px; transition: border-color .2s ease, background .2s ease, color .2s ease; }
+    .custom-choice input:checked + span { border-color: var(--gold); background: rgba(116,29,53,.72); color: var(--ivory); box-shadow: inset 0 0 0 1px var(--gold); }
+    .custom-choice:hover span { border-color: rgba(212,180,131,.7); }
+    .custom-choice:focus-within span { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .custom-select, .request-textarea { width: 100%; border: 1px solid rgba(245,239,230,.14); border-radius: 3px; background: #242323; color: var(--ivory); font: inherit; font-size: 12px; }
+    .custom-select { min-height: 48px; padding: 0 13px; }
+    .request-textarea { min-height: 110px; padding: 13px; resize: vertical; line-height: 1.7; }
+    .custom-select:focus-visible, .request-textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .form-label { display: block; margin-bottom: 11px; font-family: var(--serif); font-size: 18px; }
+    .form-actions { display: flex; justify-content: flex-end; }
+    .form-actions .primary-button { min-width: 180px; }
+    .quiz-error { min-height: 18px; margin: 0; color: #e6a3a9; font-size: 11px; }
 
     .results { display: none; }
     .results.visible { display: block; animation: appear .5s ease both; }
@@ -290,7 +277,8 @@
       .category-card-copy h3 { font-size: 21px; }
       .mood-grid { grid-template-columns: repeat(2, 1fr); }
       .mood-card { min-height: 160px; }
-      .choice-grid { grid-template-columns: repeat(2, 1fr); }
+      .custom-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-row { grid-template-columns: 1fr; gap: 25px; }
       .result-grid { grid-template-columns: repeat(2, 1fr); }
       .result-card:last-child { display: none; }
       .poster { height: 160px; }
@@ -397,24 +385,96 @@
             <div class="eyebrow">A LITTLE ABOUT YOU</div>
             <h2>당신의 취향을 들려주세요</h2>
           </div>
-          <p>몇 가지 질문에 답하면<br>FILMATE가 당신만의 리스트를 만들어요.</p>
+          <p>취향과 오늘의 기분을 알려주면<br>FILMATE가 당신만의 리스트를 만들어요.</p>
         </div>
 
         <div class="quiz-card" id="quiz">
-          <form id="quiz-form">
-          <div class="quiz-top">
-            <span class="step-label" id="step-label">STEP 01 &nbsp;·&nbsp; MOOD</span>
-            <span class="step-count" id="step-count">01 / 03</span>
-          </div>
-          <div class="progress" role="progressbar" aria-label="테스트 진행률" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
-            <div class="progress-bar" id="progress-bar"></div>
-          </div>
-          <div id="question-area" aria-live="polite"></div>
+          <form id="quiz-form" class="preference-form">
+            <fieldset class="form-fieldset">
+                <legend class="form-legend">콘텐츠 유형</legend>
+                <div class="custom-choice-grid">
+                  <label class="custom-choice"><input type="radio" name="contentType" value="MOVIE" required><span>영화</span></label>
+                  <label class="custom-choice"><input type="radio" name="contentType" value="SERIES"><span>드라마</span></label>
+                  <label class="custom-choice"><input type="radio" name="contentType" value="ANIMATION"><span>애니메이션</span></label>
+                  <label class="custom-choice"><input type="radio" name="contentType" value="ANY"><span>모두 좋아요</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">선호 장르</legend>
+              <p class="form-hint">여러 개를 선택할 수 있어요.</p>
+              <div class="custom-choice-grid">
+                <label class="custom-choice"><input type="checkbox" name="genre" value="drama"><span>드라마</span></label>
+                <label class="custom-choice"><input type="checkbox" name="genre" value="mystery"><span>미스터리</span></label>
+                <label class="custom-choice"><input type="checkbox" name="genre" value="romance"><span>로맨스</span></label>
+                <label class="custom-choice"><input type="checkbox" name="genre" value="fantasy"><span>판타지</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">현재 기분</legend>
+              <div class="custom-choice-grid">
+                <label class="custom-choice"><input type="radio" name="mood" value="comfort" required><span>포근하고 차분해요</span></label>
+                <label class="custom-choice"><input type="radio" name="mood" value="thrill"><span>짜릿한 게 좋아요</span></label>
+                <label class="custom-choice"><input type="radio" name="mood" value="romance"><span>설레고 싶어요</span></label>
+                <label class="custom-choice"><input type="radio" name="mood" value="wonder"><span>새로운 게 궁금해요</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form-row">
+              <fieldset class="form-fieldset">
+                <legend class="form-legend">원하는 감정</legend>
+                <div class="custom-choice-grid">
+                  <label class="custom-choice"><input type="radio" name="emotion" value="comfort" required><span>위로와 따뜻함</span></label>
+                  <label class="custom-choice"><input type="radio" name="emotion" value="joy"><span>기분 좋은 웃음</span></label>
+                  <label class="custom-choice"><input type="radio" name="emotion" value="tension"><span>긴장과 몰입</span></label>
+                  <label class="custom-choice"><input type="radio" name="emotion" value="inspiration"><span>감동과 여운</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="form-fieldset">
+                <legend class="form-legend">선호하는 결말</legend>
+                <div class="custom-choice-grid">
+                  <label class="custom-choice"><input type="radio" name="ending" value="happy" required><span>행복한 결말</span></label>
+                  <label class="custom-choice"><input type="radio" name="ending" value="open"><span>열린 결말</span></label>
+                  <label class="custom-choice"><input type="radio" name="ending" value="bittersweet"><span>씁쓸해도 여운 있게</span></label>
+                  <label class="custom-choice"><input type="radio" name="ending" value="any"><span>상관없어요</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="form-row">
+              <label>
+                <span class="form-label">제작 국가</span>
+                <select class="custom-select" name="country" required>
+                  <option value="" selected disabled>국가를 선택해주세요</option>
+                  <option value="any">상관없어요</option>
+                  <option value="KR">한국</option>
+                  <option value="US">미국</option>
+                  <option value="JP">일본</option>
+                  <option value="other">그 외 국가</option>
+                </select>
+              </label>
+              <label>
+                <span class="form-label">시청 시간</span>
+                <select class="custom-select" name="runtime" required>
+                  <option value="" selected disabled>시청 시간을 선택해주세요</option>
+                  <option value="short">2시간 안팎으로 한 편</option>
+                  <option value="series">여러 편 정주행도 좋아요</option>
+                  <option value="any">상관없어요</option>
+                  <option value="animation">애니메이션 한 편</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span class="form-label">추가 요청 사항</span>
+              <textarea class="request-textarea" name="request" maxlength="500" placeholder="예: 가족과 함께 볼 수 있는 작품이면 좋겠어요."></textarea>
+            </label>
+
           <p class="quiz-error" id="quiz-error" role="status"></p>
-          <div class="quiz-actions">
-            <button class="text-button" id="back-button" type="button" disabled>← 이전</button>
-            <button class="primary-button" id="next-button" type="submit">다음 질문 <span aria-hidden="true">→</span></button>
-          </div>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">내 취향에 맞는 작품 찾기 <span aria-hidden="true">→</span></button>
+            </div>
           </form>
         </div>
 
@@ -445,116 +505,59 @@
   </footer>
 
   <script>
-    const questions = [
-      {
-        label: "MOOD",
-        title: "오늘, 어떤 기분에 가까운가요?",
-        hint: "지금 마음에 가장 가까운 분위기 하나를 골라주세요.",
-        options: [
-          { value: "comfort", icon: "☼", title: "포근한 위로", sub: "잔잔하고 따뜻하게" },
-          { value: "thrill", icon: "✦", title: "짜릿한 몰입", sub: "긴장감 넘치게" },
-          { value: "romance", icon: "♡", title: "설레는 두근거림", sub: "마음이 몽글몽글" },
-          { value: "wonder", icon: "✧", title: "낯선 세계의 모험", sub: "상상력을 펼치며" }
-        ]
-      },
-      {
-        label: "GENRE",
-        title: "가장 좋아하는 장르는 무엇인가요?",
-        hint: "평소 자주 찾거나, 오늘 보고 싶은 장르를 선택해보세요.",
-        options: [
-          { value: "drama", icon: "◈", title: "드라마", sub: "인물과 감정의 이야기" },
-          { value: "mystery", icon: "⌕", title: "미스터리", sub: "단서를 따라가는 재미" },
-          { value: "romance", icon: "♡", title: "로맨스", sub: "사랑과 관계의 순간" },
-          { value: "fantasy", icon: "✧", title: "판타지·애니", sub: "상상 속 새로운 세계" }
-        ]
-      },
-      {
-        label: "RUNTIME",
-        title: "오늘은 어느 정도의 시간이 있나요?",
-        hint: "지금 즐기기 좋은 러닝타임으로 골라드릴게요.",
-        options: [
-          { value: "short", icon: "◷", title: "가볍게 한 편", sub: "2시간 안팎" },
-          { value: "series", icon: "▤", title: "천천히 정주행", sub: "시리즈도 좋아요" },
-          { value: "any", icon: "∞", title: "시간은 상관없어요", sub: "좋은 작품이라면" },
-          { value: "animation", icon: "✦", title: "애니메이션 한 편", sub: "따뜻한 여운까지" }
-        ]
-      }
-    ];
-
     const catalog = [
-      { title: "리틀 포레스트", type: "MOVIE", genre: "drama", mood: "comfort", runtime: "short", year: "2018", description: "잠시 멈춰 선 마음에 건네는, 계절처럼 다정한 한 끼.", image: "photo-1470252649378-9c29740c9fa8" },
-      { title: "나의 아저씨", type: "SERIES", genre: "drama", mood: "comfort", runtime: "series", year: "2018", description: "서로의 무게를 알아본 두 사람이 건네는 깊고 조용한 위로.", image: "photo-1519608487953-e999c86e7455" },
-      { title: "인사이드 아웃", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", year: "2015", description: "마음속 감정들과 함께 자라나는 모든 이들을 위한 이야기.", image: "photo-1534447677768-be436bb09401" },
-      { title: "나이브스 아웃", type: "MOVIE", genre: "mystery", mood: "thrill", runtime: "short", year: "2019", description: "한 저택에 모인 용의자들, 반전 위에 쌓이는 유쾌한 추리극.", image: "photo-1518709268805-4e9042af9f23" },
-      { title: "시그널", type: "SERIES", genre: "mystery", mood: "thrill", runtime: "series", year: "2016", description: "시간을 넘어 연결된 무전기, 끝까지 눈을 뗄 수 없는 사건들.", image: "photo-1519608487953-e999c86e7455" },
-      { title: "너의 이름은.", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", year: "2016", description: "서로 다른 시간을 사는 두 사람이 기적처럼 이어지는 순간.", image: "photo-1500530855697-b586d89ba3ee" },
-      { title: "비포 선라이즈", type: "MOVIE", genre: "romance", mood: "romance", runtime: "short", year: "1995", description: "낯선 도시에서 시작된, 밤새 이어지는 가장 솔직한 대화.", image: "photo-1470770841072-f978cf4d019e" },
-      { title: "사랑의 이해", type: "SERIES", genre: "romance", mood: "romance", runtime: "series", year: "2022", description: "사랑 앞에 선 네 사람의 마음을 섬세하게 비추는 멜로.", image: "photo-1518837695005-2083093ee35b" },
-      { title: "하울의 움직이는 성", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", year: "2004", description: "마법과 용기가 반짝이는 세계에서 발견하는 사랑의 의미.", image: "photo-1470252649378-9c29740c9fa8" },
-      { title: "건축학개론", type: "MOVIE", genre: "romance", mood: "comfort", runtime: "short", year: "2012", description: "첫사랑의 기억과 함께 천천히 쌓아 올리는 담백한 여운.", image: "photo-1470770841072-f978cf4d019e" },
-      { title: "기묘한 이야기", type: "SERIES", genre: "mystery", mood: "wonder", runtime: "series", year: "2016", description: "작은 마을의 비밀을 쫓는 친구들, 미지의 세계로 향하는 모험.", image: "photo-1519608487953-e999c86e7455" },
-      { title: "코코", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", year: "2017", description: "기억과 음악, 가족의 사랑이 오랫동안 마음에 남는 여정.", image: "photo-1500530855697-b586d89ba3ee" }
+      { title: "리틀 포레스트", type: "MOVIE", genre: "drama", mood: "comfort", runtime: "short", country: "KR", emotion: "comfort", ending: "happy", year: "2018", description: "잠시 멈춰 선 마음에 건네는, 계절처럼 다정한 한 끼.", image: "photo-1470252649378-9c29740c9fa8" },
+      { title: "나의 아저씨", type: "SERIES", genre: "drama", mood: "comfort", runtime: "series", country: "KR", emotion: "comfort", ending: "bittersweet", year: "2018", description: "서로의 무게를 알아본 두 사람이 건네는 깊고 조용한 위로.", image: "photo-1519608487953-e999c86e7455" },
+      { title: "인사이드 아웃", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", country: "US", emotion: "joy", ending: "happy", year: "2015", description: "마음속 감정들과 함께 자라나는 모든 이들을 위한 이야기.", image: "photo-1534447677768-be436bb09401" },
+      { title: "나이브스 아웃", type: "MOVIE", genre: "mystery", mood: "thrill", runtime: "short", country: "US", emotion: "tension", ending: "happy", year: "2019", description: "한 저택에 모인 용의자들, 반전 위에 쌓이는 유쾌한 추리극.", image: "photo-1518709268805-4e9042af9f23" },
+      { title: "시그널", type: "SERIES", genre: "mystery", mood: "thrill", runtime: "series", country: "KR", emotion: "tension", ending: "open", year: "2016", description: "시간을 넘어 연결된 무전기, 끝까지 눈을 뗄 수 없는 사건들.", image: "photo-1519608487953-e999c86e7455" },
+      { title: "너의 이름은.", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", country: "JP", emotion: "inspiration", ending: "bittersweet", year: "2016", description: "서로 다른 시간을 사는 두 사람이 기적처럼 이어지는 순간.", image: "photo-1500530855697-b586d89ba3ee" },
+      { title: "비포 선라이즈", type: "MOVIE", genre: "romance", mood: "romance", runtime: "short", country: "US", emotion: "inspiration", ending: "open", year: "1995", description: "낯선 도시에서 시작된, 밤새 이어지는 가장 솔직한 대화.", image: "photo-1470770841072-f978cf4d019e" },
+      { title: "사랑의 이해", type: "SERIES", genre: "romance", mood: "romance", runtime: "series", country: "KR", emotion: "tension", ending: "bittersweet", year: "2022", description: "사랑 앞에 선 네 사람의 마음을 섬세하게 비추는 멜로.", image: "photo-1518837695005-2083093ee35b" },
+      { title: "하울의 움직이는 성", type: "ANIMATION", genre: "fantasy", mood: "wonder", runtime: "animation", country: "JP", emotion: "comfort", ending: "happy", year: "2004", description: "마법과 용기가 반짝이는 세계에서 발견하는 사랑의 의미.", image: "photo-1470252649378-9c29740c9fa8" },
+      { title: "건축학개론", type: "MOVIE", genre: "romance", mood: "comfort", runtime: "short", country: "KR", emotion: "inspiration", ending: "bittersweet", year: "2012", description: "첫사랑의 기억과 함께 천천히 쌓아 올리는 담백한 여운.", image: "photo-1470770841072-f978cf4d019e" },
+      { title: "기묘한 이야기", type: "SERIES", genre: "mystery", mood: "wonder", runtime: "series", country: "US", emotion: "tension", ending: "open", year: "2016", description: "작은 마을의 비밀을 쫓는 친구들, 미지의 세계로 향하는 모험.", image: "photo-1519608487953-e999c86e7455" },
+      { title: "코코", type: "ANIMATION", genre: "fantasy", mood: "comfort", runtime: "animation", country: "US", emotion: "joy", ending: "happy", year: "2017", description: "기억과 음악, 가족의 사랑이 오랫동안 마음에 남는 여정.", image: "photo-1500530855697-b586d89ba3ee" }
     ];
 
-    const answers = [null, null, null];
-    let currentStep = 0;
-    const questionArea = document.getElementById("question-area");
     const quizForm = document.getElementById("quiz-form");
-    const nextButton = document.getElementById("next-button");
-    const backButton = document.getElementById("back-button");
     const quizError = document.getElementById("quiz-error");
-    const progressBar = document.getElementById("progress-bar");
-    const progress = document.querySelector('[role="progressbar"]');
-
-    function renderQuestion() {
-      const question = questions[currentStep];
-      document.getElementById("step-label").textContent = `STEP 0${currentStep + 1}  ·  ${question.label}`;
-      document.getElementById("step-count").textContent = `0${currentStep + 1} / 03`;
-      progressBar.style.width = `${((currentStep + 1) / questions.length) * 100}%`;
-      progress.setAttribute("aria-valuenow", String(currentStep + 1));
-      backButton.disabled = currentStep === 0;
-      nextButton.innerHTML = currentStep === questions.length - 1
-        ? '내 작품 만나기 <span aria-hidden="true">→</span>'
-        : '다음 질문 <span aria-hidden="true">→</span>';
-      quizError.textContent = "";
-      questionArea.innerHTML = `
-        <fieldset class="question-fieldset">
-        <legend class="question-title">${question.title}</legend>
-        <p class="question-hint">${question.hint}</p>
-        <div class="choice-grid">
-          ${question.options.map(option => `
-            <label class="choice">
-              <input type="radio" name="answer" value="${option.value}" ${answers[currentStep] === option.value ? "checked" : ""}>
-              <span class="choice-content">
-                <span class="choice-icon" aria-hidden="true">${option.icon}</span>
-                ${option.title}<br><small>${option.sub}</small>
-              </span>
-            </label>
-          `).join("")}
-        </div>
-        </fieldset>`;
-      questionArea.querySelectorAll('input[name="answer"]').forEach(input => {
-        input.addEventListener("change", () => {
-          answers[currentStep] = input.value;
-          quizError.textContent = "";
-        });
-      });
-    }
 
     function showResults() {
-      const [mood, genre, runtime] = answers;
-      const ranked = catalog.map(item => {
+      const formData = new FormData(quizForm);
+      const contentType = formData.get("contentType");
+      const genres = formData.getAll("genre");
+      const mood = formData.get("mood");
+      const runtime = formData.get("runtime");
+      const emotion = formData.get("emotion");
+      const ending = formData.get("ending");
+      const country = formData.get("country");
+      const candidates = catalog.filter(item => contentType === "ANY" || item.type === contentType);
+      const ranked = candidates.map(item => {
         let score = 0;
         if (item.mood === mood) score += 4;
-        if (item.genre === genre) score += 3;
+        if (genres.includes(item.genre)) score += 3;
         if (item.runtime === runtime) score += 2;
-        if (runtime === "any") score += 1;
+        if (item.emotion === emotion) score += 2;
+        if (item.ending === ending || ending === "any") score += 1;
+        if (item.country === country || country === "any" || country === "other" && !["KR", "US", "JP"].includes(item.country)) score += 2;
+        if (runtime === "any" || !runtime) score += 1;
         return { ...item, score };
       }).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, "ko")).slice(0, 3);
 
       const moodNames = { comfort: "따뜻한 위로", thrill: "짜릿한 몰입", romance: "설레는 두근거림", wonder: "새로운 세계" };
+      const emotionNames = { comfort: "위로와 따뜻함", joy: "기분 좋은 웃음", tension: "긴장과 몰입", inspiration: "감동과 여운" };
+      const endingNames = { happy: "행복한 결말", open: "열린 결말", bittersweet: "씁쓸해도 여운 있게", any: "결말 무관" };
+      const countryNames = { any: "국가 무관", KR: "한국", US: "미국", JP: "일본", other: "그 외 국가" };
       document.getElementById("result-title").textContent = `${moodNames[mood]}를 위한 이야기`;
-      document.getElementById("result-description").textContent = "당신이 고른 취향을 바탕으로 FILMATE가 골랐어요.";
+      const preferences = [
+        `원하는 감정: ${emotionNames[emotion]}`,
+        `결말: ${endingNames[ending]}`,
+        `제작 국가: ${countryNames[country]}`
+      ];
+      const request = formData.get("request").trim();
+      if (request) preferences.push(`추가 요청: ${request}`);
+      document.getElementById("result-description").textContent = `선택한 취향을 바탕으로 골랐어요. ${preferences.join(" · ")}`;
       document.getElementById("result-grid").innerHTML = ranked.map((item, index) => `
         <article class="result-card">
           <div class="poster" role="img" aria-label="${item.title} 분위기 이미지" style="background-image:linear-gradient(0deg,rgba(0,0,0,.28),transparent),url('https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=800&q=80')">
@@ -572,37 +575,23 @@
 
     quizForm.addEventListener("submit", event => {
       event.preventDefault();
-      if (!answers[currentStep]) {
-        quizError.textContent = "취향에 가까운 항목을 하나 선택해주세요.";
-        questionArea.querySelector('input[name="answer"]').focus();
+      if (!quizForm.reportValidity()) return;
+      if (!quizForm.querySelector('input[name="genre"]:checked')) {
+        quizError.textContent = "선호하는 장르를 하나 이상 선택해주세요.";
+        quizForm.querySelector('input[name="genre"]').focus();
         return;
       }
-      if (currentStep < questions.length - 1) {
-        currentStep += 1;
-        renderQuestion();
-      } else {
-        showResults();
-        document.getElementById("result-title").focus?.();
-      }
-    });
-
-    backButton.addEventListener("click", () => {
-      if (currentStep > 0) {
-        currentStep -= 1;
-        renderQuestion();
-      }
+      quizError.textContent = "";
+      showResults();
+      document.getElementById("result-title").focus();
     });
 
     document.getElementById("restart-button").addEventListener("click", () => {
-      answers.fill(null);
-      currentStep = 0;
+      quizForm.reset();
       document.getElementById("results").classList.remove("visible");
       document.getElementById("quiz").hidden = false;
-      renderQuestion();
       document.getElementById("test").scrollIntoView({ behavior: "smooth" });
     });
-
-    renderQuestion();
   </script>
 </body>
 </html>
