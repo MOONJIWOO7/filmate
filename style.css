@@ -199,7 +199,9 @@
       isolation: isolate;
       transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
     }
-    .mood-card::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(12,12,12,.92), rgba(12,12,12,.08)); content: ""; }
+    .mood-card:nth-child(1) { background-position: 35% center; }
+    .mood-card:nth-child(2), .mood-card:nth-child(3), .mood-card:nth-child(4) { background-position: center; }
+    .mood-card::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(12,12,12,.76) 0%, rgba(12,12,12,.28) 32%, transparent 72%); content: ""; }
     .mood-card:hover, .mood-card:focus-visible { transform: translateY(-3px) scale(1.015); border-color: rgba(212,180,131,.55); box-shadow: 0 10px 24px rgba(0,0,0,.22); }
     .mood-card strong { display: block; font-family: var(--serif); font-size: 17px; font-weight: 500; }
     .mood-card span { display: block; margin-top: 5px; color: #c1b8ae; font-size: 10px; letter-spacing: .04em; }

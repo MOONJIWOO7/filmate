@@ -61,17 +61,32 @@ function renderGenreChoices(genres) {
   });
 }
 
+const fallbackGenres = [
+  [28, "\uC561\uC158"], [12, "\uBAA8\uD5D8"], [16, "\uC560\uB2C8\uBA54\uC774\uC158"],
+  [35, "\uCF54\uBBF8\uB514"], [80, "\uBC94\uC8C4"], [99, "\uB2E4\uD050\uBA58\uD130\uB9AC"],
+  [18, "\uB4DC\uB77C\uB9C8"], [10751, "\uAC00\uC871"], [14, "\uD310\uD0C0\uC9C0"],
+  [36, "\uC5ED\uC0AC"], [27, "\uACF5\uD3EC"], [10402, "\uC74C\uC545"],
+  [9648, "\uBBF8\uC2A4\uD130\uB9AC"], [10749, "\uB85C\uB9E8\uC2A4"],
+  [878, "SF"], [10770, "TV \uC601\uD654"], [53, "\uC2A4\uB9B4\uB7EC"],
+  [10752, "\uC804\uC7C1"], [37, "\uC11C\uBD80\uADF9"], [10759, "\uC561\uC158/\uBAA8\uD5D8"],
+  [10762, "\uC5B4\uB9B0\uC774"], [10763, "\uB274\uC2A4"], [10764, "\uB9AC\uC5BC\uB9AC\uD2F0"],
+  [10765, "SF/\uD310\uD0C0\uC9C0"], [10766, "\uC77C\uC77C\uADF9"], [10767, "\uD1A0\uD06C\uC1FC"],
+  [10768, "\uC804\uC7C1/\uC815\uCE58"]
+].map(([id, name]) => ({ id, name }));
+
 async function initializeGenres() {
-  try {
-    const [movies, shows] = await Promise.all([loadGenres("movie"), loadGenres("tv")]);
-    const unique = new Map([...(movies.genres || []), ...(shows.genres || [])].map(genre => [genre.id, genre]));
-    renderGenreChoices([...unique.values()].sort((a, b) => a.name.localeCompare(b.name, "ko")));
-  } catch (error) {
-    const message = document.createElement("span");
-    message.className = "form-hint api-setup-hint";
-    message.textContent = `${error.message} · 배포 환경에서 서버 환경 변수를 설정하면 장르를 불러올 수 있어요.`;
-    $("#genre-choices").replaceChildren(message);
-  }
+  const results = await Promise.allSettled([loadGenres("movie"), loadGenres("tv")]);
+  const unique = new Map(fallbackGenres.map(genre => [genre.id, genre]));
+  results.forEach(result => {
+    if (result.status === "fulfilled") {
+      (result.value.genres || []).forEach(genre => unique.set(genre.id, genre));
+    }
+  });
+  renderGenreChoices([...unique.values()].sort((a, b) => a.name.localeCompare(b.name, "ko")));
+  const failed = results.some(result => result.status === "rejected");
+  const status = $("#genre-load-status");
+  status.hidden = !failed;
+  if (failed) status.textContent = "\uC2E4\uC2DC\uAC04 TMDB \uC7A5\uB974 \uC11C\uBC84\uC5D0 \uC5F0\uACB0\uD558\uC9C0 \uBABB\uD574 \uAE30\uBCF8 \uC7A5\uB974 \uBAA9\uB85D\uC744 \uD45C\uC2DC\uD569\uB2C8\uB2E4. \uCD94\uCC9C \uC791\uD488\uC744 \uBD88\uB7EC\uC624\uB824\uBA74 Vercel API \uC11C\uBC84 \uC8FC\uC18C\uC640 \uD658\uACBD \uBCC0\uC218 \uC124\uC815\uC774 \uD544\uC694\uD569\uB2C8\uB2E4.";
 }
 
 function updateStep() {
