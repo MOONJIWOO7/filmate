@@ -8,6 +8,22 @@ const allowedParams = new Set([
 const memoryCache = new Map();
 
 module.exports = async function tmdbProxy(req, res) {
+  const requestOrigin = req.headers.origin;
+  const allowedOrigins = String(process.env.FILMATE_ALLOWED_ORIGINS || "")
+    .split(",").map(origin => origin.trim()).filter(Boolean);
+  const requestHost = req.headers["x-forwarded-host"] || req.headers.host;
+  const isLocalHost = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(requestHost || "");
+  const requestProtocol = req.headers["x-forwarded-proto"] || (isLocalHost ? "http" : "https");
+  const sameOrigin = requestOrigin && requestOrigin === `${requestProtocol}://${requestHost}`;
+  if (requestOrigin && (sameOrigin || allowedOrigins.includes(requestOrigin))) {
+    res.setHeader("Access-Control-Allow-Origin", requestOrigin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Accept");
+  } else if (requestOrigin) {
+    return res.status(403).json({ error: "This site is not allowed to access the TMDB proxy." });
+  }
+  if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "GET") return res.status(405).json({ error: "GET 요청만 지원합니다." });
 
   const route = String(req.query.path || "");
@@ -27,7 +43,7 @@ module.exports = async function tmdbProxy(req, res) {
     if (key === "with_genres" && !/^\d+(?:[|,]\d+)*$/.test(String(value))) return res.status(400).json({ error: "장르 요청 값이 올바르지 않습니다." });
     if (key === "with_origin_country" && !/^[A-Z]{2}$/.test(String(value))) return res.status(400).json({ error: "국가 코드가 올바르지 않습니다." });
     if (key === "sort_by" && !["popularity.desc", "vote_average.desc"].includes(String(value))) return res.status(400).json({ error: "정렬 조건이 올바르지 않습니다." });
-    if (key === "append_to_response" && String(value) !== "credits,videos,keywords,watch/providers") return res.status(400).json({ error: "허용되지 않은 추가 요청입니다." });
+    if (key === "append_to_response" && !["credits,videos,keywords", "credits,videos,keywords,watch/providers"].includes(String(value))) return res.status(400).json({ error: "허용되지 않은 추가 요청입니다." });
     params.set(key, String(value));
   }
   params.set("include_adult", "false");
