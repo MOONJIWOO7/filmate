@@ -43,7 +43,8 @@ function updatePreferenceObject() {
 function renderGenreChoices(genres) {
   const container = $("#genre-choices");
   container.replaceChildren();
-  genres.forEach(genre => {
+  // Animation and drama are already represented by the content type question.
+  genres.filter(genre => genre.id !== 16 && genre.id !== 18).forEach(genre => {
     const slug = String(genre.id);
     const label = document.createElement("label");
     label.className = "custom-choice";
