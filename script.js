@@ -349,6 +349,8 @@ async function requestRecommendations({ random = false, all = false } = {}) {
       $("#result-grid").hidden = false;
     }
     $("#quiz").hidden = false;
+    // Keep the quiz available for a retry, but bring the failure message into view.
+    $("#results").scrollIntoView({ behavior: "smooth", block: "start" });
   } finally {
     if (requestId === requestVersion) setLoading(false, all);
   }
