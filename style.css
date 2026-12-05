@@ -87,7 +87,7 @@
       background:
         linear-gradient(90deg, rgba(22, 20, 18, .88) 0%, rgba(22, 20, 18, .72) 42%, rgba(22, 20, 18, .28) 100%),
         linear-gradient(0deg, rgba(22, 20, 18, .56), transparent 48%),
-        url("assets/images/warm.jpg") center 54% / cover no-repeat,
+        url("assets/images/immersive.jpg") center 54% / cover no-repeat,
         #282522;
     }
     .hero::after {
@@ -422,8 +422,8 @@
         background-image:
           linear-gradient(90deg, rgba(22, 20, 18, .82), rgba(22, 20, 18, .54) 70%, rgba(22, 20, 18, .38)),
           linear-gradient(0deg, rgba(22, 20, 18, .62), transparent 55%),
-          url("assets/images/warm.jpg");
-        background-position: center, center, 58% center;
+          url("assets/images/immersive.jpg");
+        background-position: center, center, 50% center;
         background-size: cover;
       }
       .hero-content { padding: 90px 7% 55px; }
