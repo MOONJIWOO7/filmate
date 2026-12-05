@@ -85,9 +85,9 @@
       align-items: center;
       overflow: hidden;
       background:
-        linear-gradient(90deg, rgba(22, 20, 18, .88) 0%, rgba(22, 20, 18, .72) 42%, rgba(22, 20, 18, .28) 100%),
-        linear-gradient(0deg, rgba(22, 20, 18, .56), transparent 48%),
-        url("assets/images/immersive.jpg") center 54% / cover no-repeat,
+        linear-gradient(90deg, rgba(22, 20, 18, .76) 0%, rgba(22, 20, 18, .58) 42%, rgba(22, 20, 18, .22) 100%),
+        linear-gradient(0deg, rgba(22, 20, 18, .4), transparent 52%),
+        url("assets/images/romance.jpg") center 54% / cover no-repeat,
         #282522;
     }
     .hero::after {
@@ -420,9 +420,9 @@
       .hero {
         min-height: 650px;
         background-image:
-          linear-gradient(90deg, rgba(22, 20, 18, .82), rgba(22, 20, 18, .54) 70%, rgba(22, 20, 18, .38)),
-          linear-gradient(0deg, rgba(22, 20, 18, .62), transparent 55%),
-          url("assets/images/immersive.jpg");
+          linear-gradient(90deg, rgba(22, 20, 18, .74), rgba(22, 20, 18, .48) 70%, rgba(22, 20, 18, .28)),
+          linear-gradient(0deg, rgba(22, 20, 18, .46), transparent 55%),
+          url("assets/images/romance.jpg");
         background-position: center, center, 50% center;
         background-size: cover;
       }
