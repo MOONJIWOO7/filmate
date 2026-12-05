@@ -9,7 +9,7 @@
       --gold: #d4b483;
       --burgundy: #741d35;
       --line: rgba(245, 239, 230, .12);
-      --serif: "Noto Serif KR", Georgia, serif;
+      --serif: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       --sans: "DM Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     }
 
