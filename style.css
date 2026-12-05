@@ -85,9 +85,9 @@
       align-items: center;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 50% 25%, rgba(255,255,255,.82), transparent 54%),
-        radial-gradient(ellipse at 12% 88%, rgba(239,211,193,.7), transparent 42%),
-        linear-gradient(135deg, #f4e9dc 0%, #ead9c8 52%, #f3e5d6 100%);
+        radial-gradient(ellipse at 50% 24%, rgba(255,255,255,.68), transparent 52%),
+        radial-gradient(ellipse at 12% 72%, rgba(239,211,193,.54), transparent 42%),
+        linear-gradient(180deg, #f4e9dc 0%, #ead9c8 48%, #c9b3a0 73%, #756357 88%, #1d1b19 100%);
     }
     .hero::after {
       position: absolute;
